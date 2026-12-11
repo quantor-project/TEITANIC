@@ -7,7 +7,7 @@ from lxml import etree
 
 from shared.id_policy import make_paragraph_id, make_sentence_id, sentence_id_speaker
 from shared.models import SPEAKER_FAMILY, CleanNode, PreparedParagraph, PreparedText, SentenceBoundary
-from shared.stats import cleaned_lexical_texts, count_words
+from shared.word_count import cleaned_lexical_texts, count_words
 
 
 TEI_NAMESPACE = "http://www.tei-c.org/ns/1.0"
@@ -114,7 +114,7 @@ def resolve_wordless_sentences(tree: etree._ElementTree) -> None:
     is; otherwise (extra-corpus <surplus>, <foreign>, bare punctuation between paragraphs)
     the <s> becomes a <p> of its own. An <s> holding only empty formatting
     (<hi rend="italics"/>) is dropped. Sentence and paragraph ids are then renumbered in
-    document order. "Words" are the ones the word count counts (shared/stats.py), so
+    document order. "Words" are the ones the word count counts (shared/word_count.py), so
     this runs after entity decoding (an undecoded "&rdquo;" would count as a word)."""
     for text_el in tree.getroot().iter("text"):
         _resolve_wordless_in_text(text_el, text_el.get(XML_ID, ""))

@@ -143,25 +143,12 @@ Target pattern:
 </p>
 ```
 
-## Word and Sentence Count Policy
-
-Original sentence counts are based on source-boundary markers:
-
-```text
-OriginalSentenceCount = SourceBoundaryCountByPolicy
-```
-
-Cleaned sentence counts are based on final XML `<s>` elements.
-
-Word counts use a shared lexical-token policy for original and cleaned text. Cleaned counts include text nodes and selected content-bearing attributes such as uncertain transcription, unclear text, and incomplete text. The content of `<reg>` (normalised forms), `<desc>` (descriptions of omitted material) and `<note type="editorial">` (compilers' comments) is not counted as corpus words; it is reported separately as `AuxUntranscribedWordCount`. Metadata attributes such as IDs, language codes, and footnote numbers are not counted as lexical words. Original counts include all source text, including the compilers' added forms in `<+>` and the editorial comments in `<&>`.
-
 ## Code Layout
 
 ```text
 scripts/
   run_pipeline.py          main entry point: finds the source files, runs the extractor for
-                           each corpus part, builds the XML, writes validation and statistics
-  tag_overlap_analysis.py  optional standalone analysis of which tags co-occur (plots)
+                           each corpus part, builds the XML and validates it
   extractors/              corpus-specific readers for the source formats
   families/                conversion of ICE tag families into TEI
   rules/                   rule-table loading and tag dispatch
@@ -176,8 +163,6 @@ schema/                    TEI schema (RelaxNG + ODD source)
 |---|---|
 | `ice_tags_rule_schema.csv` | Main source-label transformation rules. |
 | `tags.csv` | Additional tag inventory and fallback decisions. |
-| `allowed_output_vocabulary.csv` | The XML elements expected in the output; used by validation. |
-| `corpus_colors.json` | Component colours and order for the plots. |
 
 ### `scripts/extractors/`
 
@@ -224,18 +209,17 @@ schema/                    TEI schema (RelaxNG + ODD source)
 | `source_corrections.py` | Corrections of typos in the sources, applied before conversion, and their log. |
 | `xml_build.py` | Paragraph cleaning, token processing and boundary events. |
 | `sentence_writer.py` | Writes the TEI tree and generates the IDs. |
-| `inspection.py` | Label and entity inventories. |
 | `audit.py`, `validation.py` | Output validation. |
-| `stats.py`, `source_boundary_stats.py` | Counts, comparison tables and plots. |
+| `word_count.py` | Word counting, used to merge or drop sentences without a countable word. |
 
 ## Generated Output
 
-Everything the pipeline writes goes to `output/`, which is deleted and rewritten on every run:
+Everything the pipeline writes goes to `output/`, which is cleared and rewritten on every run:
 
 | Folder | Content |
 |---|---|
 | `output/result/` | The TEI files, `<Component>/<Spoken|Written>/<file>.xml`. |
 | `output/validation/` | One JSON validation report per corpus part (well-formedness, IDs, allowed vocabulary, leftover markup). |
-| `output/stats/` | Count tables, logs, `release_checks.json` and `plots/`. |
+| `output/source_emendation_log.csv` | Every correction applied to the source text, with file, context and replacement. |
 
 Do not edit the generated XML by hand: change the rules or scripts and run the pipeline again.

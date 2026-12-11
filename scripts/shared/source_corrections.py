@@ -1317,3 +1317,52 @@ def context_snippet(text: str, start: int, end: int, width: int = 80) -> str:
     left = max(0, start - width)
     right = min(len(text), end + width)
     return re.sub(r"\s+", " ", text[left:right]).strip()
+
+
+SOURCE_EMENDATION_COLUMNS = [
+    "SourcePath",
+    "CanonicalFileId",
+    "RuleName",
+    "RuleCategory",
+    "SourceTextCorrectionApplied",
+    "StructuralBoundaryProtectionApplied",
+    "OutputTransformationApplied",
+    "ManualReviewRequired",
+    "ReviewerStatus",
+    "Confidence",
+    "RawSnippet",
+    "InterpretedCorrection",
+    "OutputImpact",
+    "Notes",
+]
+
+
+def emendation_log_rows(rows: list[dict[str, str]], relative_path) -> list[dict[str, str]]:
+    """Rows for source_emendation_log.csv: every column filled, paths relative to the project."""
+    output = []
+    for row in rows:
+        normalized = {column: row.get(column, "") for column in SOURCE_EMENDATION_COLUMNS}
+        normalized["SourcePath"] = relative_path(normalized["SourcePath"])
+        normalized["RuleCategory"] = normalized["RuleCategory"] or category_from_rule(normalized["RuleName"])
+        normalized["SourceTextCorrectionApplied"] = normalized["SourceTextCorrectionApplied"] or boolstr(row.get("CorrectionApplied", "") == "true")
+        normalized["StructuralBoundaryProtectionApplied"] = normalized["StructuralBoundaryProtectionApplied"] or boolstr(normalized["RuleName"].startswith("boundary_interaction:forced_"))
+        normalized["OutputTransformationApplied"] = normalized["OutputTransformationApplied"] or boolstr(normalized["SourceTextCorrectionApplied"] == "true" or normalized["StructuralBoundaryProtectionApplied"] == "true")
+        normalized["ManualReviewRequired"] = normalized["ManualReviewRequired"] or boolstr(normalized["ReviewerStatus"] == "manual_review_required")
+        output.append(normalized)
+    return sorted(output, key=lambda row: (row["SourcePath"], row["CanonicalFileId"], row["RuleName"], row["RawSnippet"]))
+
+
+def category_from_rule(rule_name: str) -> str:
+    if rule_name.startswith("boundary_interaction:"):
+        return "boundary_annotation_interaction"
+    if "editorialcomment" in rule_name:
+        return "malformed_editorial_comment"
+    if rule_name.startswith("residual_cleanup:"):
+        return "residual_marker_cleanup"
+    if rule_name.startswith("manual_review:"):
+        return "manual_review_required"
+    return "inherited_source_correction"
+
+
+def boolstr(value: bool) -> str:
+    return "true" if value else "false"

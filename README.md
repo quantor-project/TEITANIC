@@ -3,7 +3,7 @@
 This pipeline converts the original text files of the **International Corpus of English
 (ICE)** into clean, uniform **TEI XML**. It reads the source files, standardises the
 many different markup conventions of the ICE components, and writes one XML file per
-text, plus statistics and validation reports.
+text, plus a validation report per corpus part.
 
 For now, it covers eleven ICE components, each with a spoken and a written part:
 
@@ -11,7 +11,7 @@ Canada, East Africa (Kenya + Tanzania), Great Britain, Hong Kong, India, Ireland
 Jamaica, New Zealand, Nigeria, Philippines, Singapore.
 
 This file explains how to set up the data and run the pipeline. For the output format
-(which tag becomes what, ID rules, counting rules) and the code layout, see
+(which tag becomes what, ID rules) and the code layout, see
 [`docs/technical_reference.md`](docs/technical_reference.md).
 
 ---
@@ -19,8 +19,7 @@ This file explains how to set up the data and run the pipeline. For the output f
 ## 1. What you need
 
 - **Python 3.12** (tested with 3.12.2)
-- The Python packages in [`requirements.txt`](requirements.txt): `lxml`,
-  `matplotlib`, `numpy`
+- The Python package in [`requirements.txt`](requirements.txt): `lxml`
 - The **original ICE files**. They are licensed and are not part of this repository. You
   have to get them from the corpus distributors and place them as described in step 3.
 
@@ -97,7 +96,7 @@ From the repository folder (with the environment activated):
 python3 scripts/run_pipeline.py
 ```
 
-This processes all 22 corpus parts and takes several minutes.
+This processes all 22 corpus parts and takes a few minutes.
 
 To run only some parts, name them with `--targets`:
 
@@ -109,15 +108,26 @@ The available names are `ice_<component>_spoken` and `ice_<component>_written`, 
 `<component>` one of: `canada`, `ea`, `gb`, `hk`, `india`, `ireland`, `jamaica`, `nigeria`,
 `nz`, `philippines`, `singapore`.
 
-**If you don't have all components**, you must use `--targets` and name only the parts
-whose data is in `DATA/ICE-corpus/`. Without `--targets` the pipeline tries to read every
-component and stops with a `FileNotFoundError` at the first one that is missing, leaving
-`output/result/` incomplete.
+**If you don't have all components**, just run it: parts whose source folder or file is
+missing from `DATA/ICE-corpus/` are skipped with a warning, and the others are converted.
 
-> **Warning:** each run first **deletes** `output/result/`, `output/stats/` and
-> `output/validation/` and then writes them anew. Copy anything you want to keep out of
-> these folders before running. A `--targets` run also clears them, so afterwards they contain
-> only the parts you named.
+While it runs, the pipeline prints one line per corpus part (source files read, XML files
+written, sentences, validation result, time taken) and a summary at the end:
+
+```text
+[ 1/22] ice_canada_spoken       ...  300 source files ->  551 XML files,  60,744 sentences   OK  (11s)
+...
+Done in 2m 22s.
+  10,110 XML files, 874,060 sentences, written to output/result/
+  Validation: 22/22 parts passed (reports in output/validation/)
+  Source files unchanged: yes
+  7,565 source corrections applied, listed in output/source_emendation_log.csv
+```
+
+> **Warning:** each run first **deletes** `output/result/`, `output/validation/` and
+> `output/source_emendation_log.csv` and then writes them anew. Copy anything you want to
+> keep out of `output/` before running. A `--targets` run also clears them, so afterwards
+> they contain only the parts you named.
 
 ## 5. What you get
 
@@ -128,8 +138,8 @@ output/
 │   │   ├── Spoken/s1a001_1.xml      one file per text
 │   │   └── Written/w1a001_1.xml
 │   └── ICE_GB/ …  ICE_EA/ …  ICE_NIG/ …  (same layout for every component)
-├── stats/                          counts and reports (CSV, JSON, plots)
-└── validation/                     one validation report per corpus part (JSON)
+├── validation/                     one validation report per corpus part (JSON)
+└── source_emendation_log.csv       every typo the pipeline corrected in the sources
 ```
 
 **File names.** Each output file is one ICE text: `s1a001.xml` for the text `S1A-001`.
@@ -158,18 +168,8 @@ TEI elements (overlap markup is removed); [`docs/technical_reference.md`](docs/t
 (compilers' normalisations), `<desc>` (descriptions of left-out material) and
 `<note type="editorial">` (compilers' comments).
 
-**The most useful reports in `output/stats/`:**
-
-| File | What it tells you |
-|---|---|
-| `output_manifest.csv` | One row per corpus part: number of source files, texts, paragraphs and sentences, validation status |
-| `word_counts_comparison.csv` | Words per file before and after cleaning |
-| `sentence_counts_comparison.csv` | Text units in the source vs. `<s>` in the output, per file |
-| `source_emendation_log.csv` | Every typo the pipeline corrected in the sources, with the place and the correction |
-| `final_xml_tag_inventory.csv` | Which XML elements occur in the output, and how often |
-| `residual_source_markup_audit.csv` | Source markup that could not be converted (should be close to empty) |
-| `release_checks.json` | Summary of all checks |
-| `plots/` | Charts of the counts |
+**`source_emendation_log.csv`** lists every typo the pipeline corrected in the sources,
+with the file, the place and the correction.
 
 ## 6. Check the output
 
@@ -192,7 +192,7 @@ xmllint --noout --relaxng schema/tei_minimal.rng output/result/ICE_Canada/Spoken
   pipeline, never in the source file. One-off fixes for a single file go into
   `FILE_CORRECTIONS` in `scripts/shared/source_corrections.py` (the file name, the exact
   wrong text and its replacement); typos that recur go into the rule lists in the same
-  file. Every applied fix is listed in `output/stats/source_emendation_log.csv`.
+  file. Every applied fix is listed in `output/source_emendation_log.csv`.
 - **A tag converted the wrong way:** the mappings are in `scripts/rules/family_dispatch.py`
   and `scripts/families/tei_retarget.py`, the label rules in `config/`.
 

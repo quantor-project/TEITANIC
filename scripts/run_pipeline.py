@@ -3,18 +3,14 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-import json
-import re
 import shutil
 import sys
-from collections import Counter, OrderedDict, defaultdict
+import time
+from collections import Counter
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-
-from lxml import etree
 
 if __package__ is None or __package__ == "":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -23,113 +19,18 @@ from extractors import extract_ea_master, extract_gb_master, extract_nig_spoken_
 from extractors.common import note_for_units
 from families.entities import apply_entity_mode_b
 from rules.load_rule_schema import RuleSchema
-from shared.audit import (
-    double_escaped_leftover_rows,
-    literal_ampersand_rows,
-    partial_residue_detailed_rows,
-    suspicious_apostrophe_detailed_rows,
-    true_unresolved_semicolon_detailed_rows,
-)
 from shared.decoding import read_text_with_fallback
 from shared.file_discovery import CHANNEL_FILENAME_PREFIX, discover_source_files, resolve_data_submodule_source_dir
 from shared.id_policy import canonical_file_id_from_name, filename_pattern_type
-from shared.inspection import collect_label_hits_from_text, collect_label_hits_from_xml, normalize_label_key, xml_text_map
-from shared.models import ExtractionResult, LabelHit, SourceFileRecord
+from shared.models import ExtractionResult, SourceFileRecord
 from shared.sentence_writer import build_text_tree, resolve_wordless_sentences, write_xml
-from shared.stats import (
-    CLEANED_WORD_ATTRIBUTE_RULE,
-    RESIDUAL_SOURCE_MARKUP_COLUMNS,
-    SENTENCE_CLEANED_COLUMNS,
-    SENTENCE_COMPARISON_COLUMNS,
-    SENTENCE_ORIGINAL_COLUMNS,
-    TEXT_COUNT_COLUMNS,
-    TOKENIZATION_RULE,
-    WORD_CLEANED_COLUMNS,
-    WORD_COMPARISON_COLUMNS,
-    WORD_ORIGINAL_COLUMNS,
-    cleaned_sentence_count_rows,
-    cleaned_word_count_rows,
-    original_sentence_count_rows,
-    original_word_count_rows,
-    plot_count_distributions,
-    residual_source_markup_rows,
-    sentence_comparison_rows,
-    text_count_rows_by_country,
-    word_comparison_rows,
-)
-from shared.source_corrections import SourceCorrectionTracker, apply_exact_file_corrections, apply_file_corrections
-from shared.source_boundary_stats import RAW_SOURCE_COUNT_COLUMNS, load_csv_rows, raw_source_count_rows_by_country, write_boundary_reports
-from shared.validation import KNOWN_OUTPUT_TAGS, validate_xml_file, write_validation_report
+from shared.source_corrections import SOURCE_EMENDATION_COLUMNS, SourceCorrectionTracker, apply_exact_file_corrections, apply_file_corrections, emendation_log_rows
+from shared.validation import validate_xml_file, write_validation_report
 from shared.xml_build import build_corpus
-from shared.xml_io import parse_xml
 
 
-OUTPUT_MANIFEST_COLUMNS = [
-    "Corpus",
-    "Channel",
-    "OutputFile",
-    "SourceFileCount",
-    "TextCount",
-    "ParagraphCount",
-    "SentenceCount",
-    "ValidationStatus",
-]
-ENTITY_CORRECTION_COLUMNS = [
-    "Corpus",
-    "CanonicalFileId",
-    "SourcePath",
-    "SentenceId",
-    "RawToken",
-    "RawContext",
-    "CorrectedText",
-    "RuleName",
-    "RuleScope",
-    "Confidence",
-    "ReviewerStatus",
-    "OutputImpact",
-    "Notes",
-]
-FINAL_HUMAN_DECISION_COLUMNS = [
-    "Corpus",
-    "CanonicalFileId",
-    "SourcePath",
-    "SentenceId",
-    "IssueType",
-    "RawSnippet",
-    "OutputSnippet",
-    "DecisionRequired",
-    "Notes",
-]
-BEFORE_AFTER_COLUMNS = [
-    "Corpus",
-    "Channel",
-    "RawLabelCount",
-    "CleanedFinalTagCount",
-    "RawPlainTextApproxChars",
-    "CleanedPlainTextChars",
-    "TextCount",
-    "ParagraphCount",
-    "SentenceCount",
-    "Notes",
-]
-LABEL_FREQUENCY_COLUMNS = ["Label", "RawFrequency", "CleanedFrequency", "SourceCorpora", "NormalizedKey", "Status"]
-FINAL_TAG_INVENTORY_COLUMNS = ["TagName", "Frequency", "SourceCorpora", "VocabularyClass", "ExpectedToRemainInFinalOutput"]
-TAGS_WITH_CLEANED_COLUMNS = [
-    "Decision",
-    "Label",
-    "Frequency",
-    "CleanedFrequency",
-    "SourceCorpora",
-    "NormalizedKey",
-    "VariantCount",
-    "Variants",
-    "FirstContext",
-    "SampleContexts",
-]
 PROTECTED_DIRS = ["DATA"]
-STRUCTURAL_TAGS = {"TEI", "teiHeader", "body", "text", "div", "head", "p", "s"}
-REVIEW_MARKER_TAGS = {"anomaly", "pending", "repair", "speaker_marker", "structural"}
-TEXT_ATTR_TAGS = {"metadata", "pause", "vocal"}
+NIG_SOURCE_ROOT = Path("DATA") / "ICE-corpus" / "ICE_NIG_Originals"
 
 
 @dataclass(frozen=True)
@@ -184,114 +85,114 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Convert the original ICE corpus files into TEI XML.")
     parser.add_argument("--targets", nargs="*", help="Optional subset of target corpus-channel names.")
     args = parser.parse_args()
+    started = time.monotonic()
 
     script_path = Path(__file__).resolve()
     project_root = script_path.parents[1]
     config_dir = project_root / "config"
     output_root = project_root / "output"
-    prepare_output_dirs(output_root)
-
-    protected_before = protected_manifests(project_root)
-    schema = RuleSchema(config_dir / "ice_tags_rule_schema.csv", config_dir / "tags.csv")
-    allowed_vocab = read_allowed_vocabulary(config_dir / "allowed_output_vocabulary.csv")
 
     target_filter = set(args.targets or [])
     specs = [spec for spec in CORPUS_SPECS if not target_filter or spec.target_name in target_filter]
     if target_filter and len(specs) != len(target_filter):
-        missing = sorted(target_filter - {spec.target_name for spec in specs})
-        raise SystemExit(f"Unknown targets: {missing}")
+        unknown = sorted(target_filter - {spec.target_name for spec in specs})
+        raise SystemExit(f"Unknown targets: {unknown}")
 
-    manifest_rows: list[dict[str, str]] = []
-    before_after_rows: list[dict[str, str]] = []
-    all_raw_hits: list[LabelHit] = []
-    all_cleaned_hits: list[LabelHit] = []
-    cleaned_counts_by_corpus: dict[str, Counter[str]] = {}
-    sentence_original_rows: list[dict[str, str]] = []
-    sentence_cleaned_rows: list[dict[str, str]] = []
-    word_original_rows: list[dict[str, str]] = []
-    word_cleaned_rows: list[dict[str, str]] = []
-    source_emendation_rows: list[dict[str, str]] = []
-    result_paths_by_target: dict[str, list[Path]] = {}
-
+    # Parts whose source data is missing are skipped, before anything is deleted.
+    available_specs: list[CorpusSpec] = []
+    skipped_by_source: dict[str, list[str]] = {}
     for spec in specs:
+        source = spec_source_path(project_root, spec)
+        if source.exists():
+            available_specs.append(spec)
+        else:
+            skipped_by_source.setdefault(rel_path(project_root, source), []).append(spec.target_name)
+    for source, target_names in skipped_by_source.items():
+        say(f"WARNING: {source} not found, skipping {', '.join(target_names)}")
+    if skipped_by_source:
+        say("")
+    if not available_specs:
+        raise SystemExit("No source data found in DATA/ICE-corpus/. Nothing was converted.")
+    specs = available_specs
+
+    say(f"Converting {len(specs)} corpus part{'s' if len(specs) != 1 else ''} from DATA/ICE-corpus/")
+    say("Clearing output/ ...")
+    prepare_output_dirs(output_root)
+    protected_before = protected_manifests(project_root)
+    schema = RuleSchema(config_dir / "ice_tags_rule_schema.csv", config_dir / "tags.csv")
+    say("")
+
+    source_emendation_rows: list[dict[str, str]] = []
+    totals: Counter[str] = Counter()
+    failed_parts: list[str] = []
+    name_width = max(len(spec.target_name) for spec in specs)
+    for index, spec in enumerate(specs, start=1):
+        say(f"[{index:>2}/{len(specs)}] {spec.target_name:<{name_width}} ... ", end="")
+        part_started = time.monotonic()
         result = run_one_corpus(project_root=project_root, output_root=output_root, spec=spec, schema=schema)
-        manifest_rows.append(result["manifest_row"])
-        before_after_rows.append(result["before_after_row"])
-        all_raw_hits.extend(result["raw_hits"])
-        all_cleaned_hits.extend(result["cleaned_hits"])
-        cleaned_counts_by_corpus[spec.target_name] = result["cleaned_counts"]
-        sentence_original_rows.extend(result["sentence_original_rows"])
-        sentence_cleaned_rows.extend(result["sentence_cleaned_rows"])
-        word_original_rows.extend(result["word_original_rows"])
-        word_cleaned_rows.extend(result["word_cleaned_rows"])
+        report = result["validation_report"]
+        status = "OK" if report["validation_passed"] else "VALIDATION FAILED"
+        source_count = result["source_file_count"]
+        say(
+            f"{source_count:>4} source file{'s' if source_count != 1 else ' '} -> "
+            f"{result['xml_file_count']:>4} XML files, {int(report['sentence_count']):>7,} sentences   "
+            f"{status}  ({format_duration(time.monotonic() - part_started)})"
+        )
+        if result["xml_file_count"] == 0:
+            say(f"        WARNING: no texts found for {spec.target_name}")
+        if not report["validation_passed"]:
+            failed_parts.append(spec.target_name)
         source_emendation_rows.extend(result["source_emendation_rows"])
-        result_paths_by_target[spec.target_name] = result["text_xml_paths"]
+        totals["xml_files"] += result["xml_file_count"]
+        totals["sentences"] += int(report["sentence_count"])
 
-    write_csv(output_root / "stats" / "output_manifest.csv", manifest_rows, OUTPUT_MANIFEST_COLUMNS)
-    write_csv(output_root / "stats" / "before_after_summary.csv", before_after_rows, BEFORE_AFTER_COLUMNS)
-    write_csv(output_root / "stats" / "label_frequency_before_after.csv", label_frequency_rows(all_raw_hits, all_cleaned_hits), LABEL_FREQUENCY_COLUMNS)
-    write_csv(output_root / "stats" / "final_xml_tag_inventory.csv", final_xml_tag_inventory_rows(result_paths_by_target, specs, allowed_vocab), FINAL_TAG_INVENTORY_COLUMNS)
-    write_csv(output_root / "stats" / "tags_with_cleaned_frequency.csv", tags_with_cleaned_frequency_rows(config_dir, cleaned_counts_by_corpus), TAGS_WITH_CLEANED_COLUMNS)
-    write_csv(output_root / "stats" / "text_counts_by_country.csv", text_count_rows_by_country(result_paths_by_target), TEXT_COUNT_COLUMNS)
-    write_csv(output_root / "stats" / "raw_source_counts_by_country.csv", raw_source_count_rows_by_country(project_root, specs), RAW_SOURCE_COUNT_COLUMNS)
+    emendation_rows = emendation_log_rows(source_emendation_rows, lambda path: rel_path(project_root, path))
+    write_csv(output_root / "source_emendation_log.csv", emendation_rows, SOURCE_EMENDATION_COLUMNS)
+    say("")
+    say("Checking that the source files are unchanged ...")
+    data_unchanged = protected_manifests(project_root) == protected_before
 
-    boundary_report = write_boundary_reports(project_root, output_root, specs, source_emendation_rows, result_paths_by_target)
-    sentence_original_rows = load_csv_rows(output_root / "stats" / "sentence_counts_original.csv")
-    sentence_cleaned_rows = load_csv_rows(output_root / "stats" / "sentence_counts_cleaned.csv")
-    word_original_rows = load_csv_rows(output_root / "stats" / "word_counts_original.csv")
-    word_cleaned_rows = load_csv_rows(output_root / "stats" / "word_counts_cleaned.csv")
-    all_result_entries = sorted(
-        (target, path) for target, paths in result_paths_by_target.items() for path in paths
-    )
-    residual_rows = residual_source_markup_rows(all_result_entries)
-    write_csv(output_root / "stats" / "residual_source_markup_audit.csv", residual_rows, RESIDUAL_SOURCE_MARKUP_COLUMNS)
-    entity_correction_rows, final_human_decision_rows = known_entity_correction_rows(output_root, project_root)
-    write_csv(output_root / "stats" / "entity_correction_log.csv", entity_correction_rows, ENTITY_CORRECTION_COLUMNS)
-    write_csv(output_root / "stats" / "FINAL_HUMAN_DECISION_REQUIRED.csv", final_human_decision_rows, FINAL_HUMAN_DECISION_COLUMNS)
-    plot_count_distributions(
-        output_root / "stats" / "plots",
-        sentence_original_rows,
-        sentence_cleaned_rows,
-        word_original_rows,
-        word_cleaned_rows,
-        color_scheme_path=config_dir / "corpus_colors.json",
-    )
+    say("")
+    say(f"Done in {format_duration(time.monotonic() - started)}.")
+    say(f"  {totals['xml_files']:,} XML files, {totals['sentences']:,} sentences, written to output/result/")
+    say(f"  Validation: {len(specs) - len(failed_parts)}/{len(specs)} parts passed (reports in output/validation/)")
+    for target_name in failed_parts:
+        say(f"    FAILED: {target_name}, see output/validation/validation_{target_name}.json")
+    say(f"  Source files unchanged: {'yes' if data_unchanged else 'NO, files in DATA/ changed during the run'}")
+    say(f"  {len(emendation_rows):,} source corrections applied, listed in output/source_emendation_log.csv")
+    if failed_parts or not data_unchanged:
+        raise SystemExit(1)
 
-    protected_after = protected_manifests(project_root)
-    release_checks = build_release_checks(output_root, project_root, protected_before, protected_after)
-    release_checks.update(
-        {
-            "tokenization_rule": TOKENIZATION_RULE,
-            "cleaned_word_attribute_rule": CLEANED_WORD_ATTRIBUTE_RULE,
-            "residual_source_markup_audit_count": len(residual_rows),
-            "source_boundary_report": boundary_report,
-            "entity_correction_log_row_count": len(entity_correction_rows),
-            "final_human_decision_required_count": len(final_human_decision_rows),
-        }
-    )
-    release_checks.update(boundary_report.get("release_checks", {}))
-    release_checks["protected_directories_unchanged"] = not any(release_checks.get(f"{dirname.lower()}_modified") for dirname in PROTECTED_DIRS)
-    release_checks["source_boundary_marker_leak_count"] = int(
-        release_checks.get("source_boundary_marker_residue_count", 0) or 0
-    )
-    release_checks["original_sentence_total"] = int(
-        release_checks.get("sentence_counts_original_total", 0) or 0
-    )
-    release_checks["scoped_release_ready"] = bool(release_checks.get("scoped_release_ready", False))
-    release_checks["unauthorized_change_count"] = int(release_checks.get("unauthorized_change_count", 0) or 0)
-    release_checks["blocking_new_or_worsened_issue_count"] = int(
-        release_checks.get("blocking_new_or_worsened_issue_count", 0) or 0
-    )
-    release_checks["release_ready"] = bool(release_ready_base(release_checks))
-    (output_root / "stats" / "release_checks.json").write_text(json.dumps(release_checks, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+
+def say(message: str, end: str = "\n") -> None:
+    print(message, end=end, flush=True)
+
+
+def format_duration(seconds: float) -> str:
+    if seconds < 60:
+        return f"{seconds:.0f}s"
+    minutes, seconds = divmod(round(seconds), 60)
+    return f"{minutes}m {seconds:02d}s"
+
+
+def spec_source_path(project_root: Path, spec: CorpusSpec) -> Path:
+    """The folder or master file a corpus part is read from."""
+    if spec.kind == "directory":
+        return resolve_data_submodule_source_dir(project_root, spec.source_country_dir or "")
+    if spec.kind in {"nig_spoken", "nig_written"}:
+        return project_root / NIG_SOURCE_ROOT / ("spoken" if spec.kind == "nig_spoken" else "written")
+    return project_root / (spec.source_file or "")
 
 
 def prepare_output_dirs(output_root: Path) -> None:
-    for dirname in ["result", "validation", "stats"]:
+    for dirname in ["result", "validation"]:
         path = output_root / dirname
         if path.exists():
             shutil.rmtree(path)
         path.mkdir(parents=True, exist_ok=True)
+    emendation_log = output_root / "source_emendation_log.csv"
+    if emendation_log.exists():
+        emendation_log.unlink()
 
 
 def corpus_result_dir(output_root: Path, spec: CorpusSpec) -> Path:
@@ -322,14 +223,12 @@ def run_one_corpus(*, project_root: Path, output_root: Path, spec: CorpusSpec, s
             source_dir, spec.target_name, spec.region, spec.channel, filename_prefix=CHANNEL_FILENAME_PREFIX.get(spec.channel)
         )
         # File-level typo fixes (unclosed headings) go in before extraction splits the text
-        # into headings and paragraphs; raw_text_map keeps the untouched source for the
-        # original counts.
+        # into headings and paragraphs.
         corrected_records = [
             replace(record, raw_text=apply_file_corrections(record.raw_text, record.source_path, record.canonical_file_id, source_correction_tracker))
             for record in source_records
         ]
         extraction = extract_records(corrected_records, spec.extractor_name or "")
-        raw_text_map = OrderedDict((Path(record.source_path).name, record.raw_text) for record in source_records)
         source_files_processed = len(source_records)
         notes = corpus_notes(spec)
     elif spec.kind == "ea":
@@ -348,14 +247,13 @@ def run_one_corpus(*, project_root: Path, output_root: Path, spec: CorpusSpec, s
         )
         source_records = [source_record]
         extraction = extract_ea_master(source_record, spec.channel)
-        raw_text_map = OrderedDict((f"{source.canonical_file_id}:{source.part_key}", "\n".join(source.raw_paragraphs)) for source in extraction.text_sources)
         source_files_processed = 1
         notes = f"split from single EA master input ({spec.channel}) by row-level file id + carry-forward"
     elif spec.kind in {"nig_spoken", "nig_written"}:
         channel_dir = "spoken" if spec.kind == "nig_spoken" else "written"
         extension = ".txt" if spec.kind == "nig_spoken" else ".xml"
         extractor_fn = extract_nig_spoken_record if spec.kind == "nig_spoken" else extract_nig_written_record
-        source_root = project_root / "DATA" / "ICE-corpus" / "ICE_NIG_Originals" / channel_dir
+        source_root = project_root / NIG_SOURCE_ROOT / channel_dir
         source_records = []
         for path in sorted(source_root.rglob(f"*{extension}")):
             if path.name.startswith("."):
@@ -381,7 +279,6 @@ def run_one_corpus(*, project_root: Path, output_root: Path, spec: CorpusSpec, s
             text_sources.extend(units)
             notes_by_source_path[record.source_path] = note_for_units(units)
         extraction = ExtractionResult(text_sources=text_sources, notes_by_source_path=notes_by_source_path)
-        raw_text_map = OrderedDict((Path(record.source_path).name, record.raw_text) for record in source_records)
         source_files_processed = len(source_records)
         notes = f"custom directory walk ({channel_dir}, genre subfolders, non-ICE-standard filenames) + extractors/nig.py"
     else:
@@ -402,13 +299,8 @@ def run_one_corpus(*, project_root: Path, output_root: Path, spec: CorpusSpec, s
         source_record = replace(source_record, raw_text=apply_exact_file_corrections(raw_text, str(source_path), source_correction_tracker))
         source_records = [source_record]
         extraction = extract_gb_master(source_record, spec.channel)
-        raw_text_map = OrderedDict((f"{source.canonical_file_id}:{source.part_key}", "\n".join(source.raw_paragraphs)) for source in extraction.text_sources)
         source_files_processed = 1
         notes = "split from single GB master input by internal s/w file ids"
-
-    raw_hits: list[LabelHit] = []
-    for text in raw_text_map.values():
-        raw_hits.extend(collect_label_hits_from_text(text, corpus_name=spec.target_name, schema=schema))
 
     build_result = build_corpus(extraction.text_sources, source_files_processed, f"ice_{spec.region}", schema, spec.channel, source_correction_tracker)
 
@@ -437,59 +329,16 @@ def run_one_corpus(*, project_root: Path, output_root: Path, spec: CorpusSpec, s
         write_xml(tree, xml_path)
         text_xml_paths.append(xml_path)
 
-    cleaned_hits: list[LabelHit] = []
-    text_map: dict[str, str] = {}
-    final_tag_count = 0
-    validation_reports: list[dict[str, object]] = []
-    for xml_path in text_xml_paths:
-        cleaned_hits.extend(collect_label_hits_from_xml(xml_path, spec.target_name, schema))
-        text_map.update(xml_text_map(xml_path))
-        final_tag_count += count_xml_elements(xml_path)
-        validation_reports.append(validate_xml_file(xml_path, spec.target_name))
-    cleaned_counts = Counter(hit.label for hit in cleaned_hits)
-
+    validation_reports = [validate_xml_file(xml_path, spec.target_name) for xml_path in text_xml_paths]
     validation_report = aggregate_validation_reports(validation_reports, build_result)
+    validation_report["notes"] = notes
     write_validation_report(output_root / "validation" / f"validation_{spec.target_name}.json", validation_report)
 
-    cleaned_plain_chars = sum(len(value) for value in text_map.values())
-    raw_plain_chars = len(collapse_whitespace(" ".join(strip_sourceish_markup(value) for value in raw_text_map.values())))
-    sentence_original_rows = original_sentence_count_rows(spec, source_records, extraction)
-    sentence_cleaned_rows = cleaned_sentence_count_rows(spec, text_xml_paths)
-    word_original_rows = original_word_count_rows(spec, extraction)
-    word_cleaned_rows = cleaned_word_count_rows(spec, text_xml_paths)
-
     return {
-        "manifest_row": {
-            "Corpus": spec.target_name,
-            "Channel": spec.channel,
-            "OutputFile": str(result_dir.relative_to(output_root)),
-            "SourceFileCount": str(build_result.source_files_processed),
-            "TextCount": str(validation_report["text_count"]),
-            "ParagraphCount": str(validation_report["paragraph_count"]),
-            "SentenceCount": str(validation_report["sentence_count"]),
-            "ValidationStatus": "passed" if validation_report["validation_passed"] else "failed",
-        },
-        "before_after_row": {
-            "Corpus": spec.target_name,
-            "Channel": spec.channel,
-            "RawLabelCount": str(len(raw_hits)),
-            "CleanedFinalTagCount": str(final_tag_count),
-            "RawPlainTextApproxChars": str(raw_plain_chars),
-            "CleanedPlainTextChars": str(cleaned_plain_chars),
-            "TextCount": str(validation_report["text_count"]),
-            "ParagraphCount": str(validation_report["paragraph_count"]),
-            "SentenceCount": str(validation_report["sentence_count"]),
-            "Notes": notes,
-        },
-        "raw_hits": raw_hits,
-        "cleaned_hits": cleaned_hits,
-        "cleaned_counts": cleaned_counts,
-        "sentence_original_rows": sentence_original_rows,
-        "sentence_cleaned_rows": sentence_cleaned_rows,
-        "word_original_rows": word_original_rows,
-        "word_cleaned_rows": word_cleaned_rows,
+        "source_file_count": source_files_processed,
+        "xml_file_count": len(text_xml_paths),
+        "validation_report": validation_report,
         "source_emendation_rows": source_correction_tracker.rows(),
-        "text_xml_paths": text_xml_paths,
     }
 
 
@@ -539,288 +388,6 @@ def corpus_notes(spec: CorpusSpec) -> str:
     return "; ".join(notes)
 
 
-def count_xml_elements(xml_path: Path) -> int:
-    tree = etree.parse(str(xml_path))
-    return sum(1 for _ in tree.getroot().iter())
-
-
-def label_frequency_rows(raw_hits: list[LabelHit], cleaned_hits: list[LabelHit]) -> list[dict[str, str]]:
-    grouped: dict[str, dict[str, object]] = defaultdict(lambda: {"raw": [], "cleaned": []})
-    for hit in raw_hits:
-        grouped[hit.normalized_key]["raw"].append(hit)
-    for hit in cleaned_hits:
-        grouped[hit.normalized_key]["cleaned"].append(hit)
-
-    rows: list[dict[str, str]] = []
-    for normalized_key, groups in grouped.items():
-        raw_items = groups["raw"]
-        cleaned_items = groups["cleaned"]
-        label = dominant_label(cleaned_items or raw_items)
-        corpora = sorted({item.corpus_name for item in raw_items + cleaned_items if item.corpus_name})
-        rows.append(
-            {
-                "Label": label,
-                "RawFrequency": str(len(raw_items)),
-                "CleanedFrequency": str(len(cleaned_items)),
-                "SourceCorpora": "|".join(corpora),
-                "NormalizedKey": normalized_key,
-                "Status": label_status(normalized_key, label, len(raw_items), len(cleaned_items)),
-            }
-        )
-    rows.sort(key=lambda row: (status_order(row["Status"]), -int(row["CleanedFrequency"]), -int(row["RawFrequency"]), row["Label"]))
-    return rows
-
-
-def dominant_label(items: list[LabelHit]) -> str:
-    if not items:
-        return ""
-    counts = Counter(item.label for item in items)
-    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))[0][0]
-
-
-def label_status(normalized_key: str, label: str, raw_frequency: int, cleaned_frequency: int) -> str:
-    if normalized_key.startswith("tag:") or normalized_key.startswith("tag_close:"):
-        tag_name = normalized_key.split(":", 1)[1].split("/", 1)[0]
-        if tag_name in KNOWN_OUTPUT_TAGS:
-            return "allowed_final_xml_tag"
-        return "raw_or_unknown_tag"
-    if normalized_key in {"entity:amp", "entity:lt", "entity:gt", "entity:quot"} or label in {"&amp;", "&lt;", "&gt;", "&quot;"}:
-        return "xml_serialization_escape_expected"
-    if normalized_key == "entity:unch" or label == "&unch;":
-        return "reviewed_source_formula_notation"
-    if cleaned_frequency == 0 and raw_frequency > 0:
-        return "removed_or_transformed"
-    if cleaned_frequency > 0 and raw_frequency == 0:
-        return "generated_final_output"
-    return "transformed_or_preserved"
-
-
-def status_order(status: str) -> int:
-    order = {
-        "raw_or_unknown_tag": 0,
-        "reviewed_source_formula_notation": 1,
-        "allowed_final_xml_tag": 2,
-        "xml_serialization_escape_expected": 3,
-        "generated_final_output": 4,
-        "transformed_or_preserved": 5,
-        "removed_or_transformed": 6,
-    }
-    return order.get(status, 99)
-
-
-def final_xml_tag_inventory_rows(
-    result_paths_by_target: dict[str, list[Path]], specs: list[CorpusSpec], allowed_vocab: dict[str, dict[str, str]]
-) -> list[dict[str, str]]:
-    grouped: dict[str, dict[str, object]] = {}
-    for spec in specs:
-        for xml_path in result_paths_by_target.get(spec.target_name, []):
-            tree = parse_xml(xml_path)
-            for element in tree.getroot().iter():
-                row = grouped.setdefault(element.tag, {"Frequency": 0, "SourceCorpora": set()})
-                row["Frequency"] = int(row["Frequency"]) + 1
-                row["SourceCorpora"].add(spec.target_name)
-    rows: list[dict[str, str]] = []
-    for tag, data in grouped.items():
-        vocab_row = allowed_vocab.get(tag, fallback_vocab_row(tag))
-        rows.append(
-            {
-                "TagName": tag,
-                "Frequency": str(data["Frequency"]),
-                "SourceCorpora": "|".join(sorted(data["SourceCorpora"])),
-                "VocabularyClass": vocab_row["VocabularyClass"],
-                "ExpectedToRemainInFinalOutput": vocab_row["ExpectedToRemainInFinalOutput"],
-            }
-        )
-    rows.sort(key=lambda row: (-int(row["Frequency"]), row["TagName"]))
-    return rows
-
-
-def fallback_vocab_row(tag: str) -> dict[str, str]:
-    if tag in STRUCTURAL_TAGS:
-        vocab_class = "structural"
-        expected = "yes"
-    elif tag in REVIEW_MARKER_TAGS:
-        vocab_class = "review_marker"
-        expected = "reviewed_warning"
-    elif tag in TEXT_ATTR_TAGS:
-        vocab_class = "annotation_attribute"
-        expected = "yes"
-    else:
-        vocab_class = "annotation"
-        expected = "yes"
-    return {"VocabularyClass": vocab_class, "ExpectedToRemainInFinalOutput": expected}
-
-
-def tags_with_cleaned_frequency_rows(config_dir: Path, cleaned_counts_by_corpus: dict[str, Counter[str]]) -> list[dict[str, str]]:
-    tags_path = config_dir / "tags.csv"
-    with tags_path.open(encoding="utf-8-sig", newline="") as handle:
-        rows = list(csv.DictReader(handle))
-    output_rows: list[dict[str, str]] = []
-    for row in rows:
-        corpora = [item.strip() for item in (row.get("SourceCorpora") or "").split("|") if item.strip()]
-        cleaned_frequency = sum(cleaned_counts_by_corpus.get(corpus, Counter()).get(row["Label"], 0) for corpus in corpora)
-        output_rows.append(
-            {
-                "Decision": row.get("Decision", ""),
-                "Label": row.get("Label", ""),
-                "Frequency": row.get("Frequency", ""),
-                "CleanedFrequency": str(cleaned_frequency),
-                "SourceCorpora": row.get("SourceCorpora", ""),
-                "NormalizedKey": row.get("NormalizedKey", ""),
-                "VariantCount": row.get("VariantCount", ""),
-                "Variants": row.get("Variants", ""),
-                "FirstContext": row.get("FirstContext", ""),
-                "SampleContexts": row.get("SampleContexts", ""),
-            }
-        )
-    return output_rows
-
-
-def build_release_checks(output_root: Path, project_root: Path, protected_before: dict[str, str], protected_after: dict[str, str]) -> dict[str, object]:
-    validation_reports = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((output_root / "validation").glob("*.json"))]
-    xml_paths = sorted((output_root / "result").rglob("*.xml"))
-    validation_pass_count = sum(1 for report in validation_reports if report.get("validation_passed"))
-    validation_fail_count = len(validation_reports) - validation_pass_count
-    standard_leftovers = sum(int(report.get("true_unresolved_standard_semicolon_entity_count", 0)) for report in validation_reports)
-    double_escaped = sum(int(report.get("double_escaped_standard_entity_count", 0)) for report in validation_reports)
-    return {
-        "xml_output_count": len(xml_paths),
-        "validation_json_count": len(validation_reports),
-        "validation_pass_count": validation_pass_count,
-        "validation_fail_count": validation_fail_count,
-        "xml_declaration_count": sum(1 for path in xml_paths if path.read_text(encoding="utf-8").lstrip().startswith("<?xml")),
-        "entity_placeholder_count": sum(int(report.get("entity_placeholder_count", 0)) for report in validation_reports),
-        "standard_html_entity_leftover_count": standard_leftovers + double_escaped,
-        "double_escaped_standard_entity_leftover_count": double_escaped,
-        "partial_unescape_residue_count": sum(int(report.get("partial_unescape_residue_count", 0)) for report in validation_reports),
-        "confirmed_truncation_bug_count": sum(int(report.get("confirmed_truncation_bug_count", 0)) for report in validation_reports),
-        "unsafe_manual_review_needed_count": sum(int(report.get("unsafe_manual_review_needed_count", 0)) for report in validation_reports),
-        "reviewed_preserved_unch_count": sum(int(report.get("reviewed_preserved_unch_count", 0)) for report in validation_reports),
-        "literal_ampersand_context_count": sum(int(report.get("literal_ampersand_context_count", 0)) for report in validation_reports),
-        "normal_apostrophe_tokenization_preserved": normal_apostrophe_tokenization_preserved(xml_paths),
-        "data_modified": protected_before["DATA"] != protected_after["DATA"],
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-    }
-
-
-def known_entity_correction_rows(output_root: Path, project_root: Path) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
-    corpus = "ice_canada_spoken"
-    canonical_file_id = "s2b006"
-    source_rel = Path("DATA/ICE-corpus/ICE_CAN_Originals/S2B-006.TXT")
-    source_path = project_root / source_rel
-    corpus_spec = next(spec for spec in CORPUS_SPECS if spec.target_name == corpus)
-    # The file may be split into per-subtext outputs (s2b006_2.xml, ...).
-    result_dir = corpus_result_dir(output_root, corpus_spec)
-    xml_paths = sorted([*result_dir.glob(f"{canonical_file_id}.xml"), *result_dir.glob(f"{canonical_file_id}_*.xml")])
-    raw_context_token = "Mille i&icircumflexle bridge"
-    corrected_context = "Mille îles bridge"
-
-    source_text = source_path.read_text(encoding="utf-8", errors="replace") if source_path.exists() else ""
-    raw_context = snippet_around(source_text, raw_context_token)
-    sentence_id = ""
-    output_context = ""
-    output_has_raw_token = False
-    output_has_correction = False
-    for xml_path in xml_paths:
-        xml_text = xml_path.read_text(encoding="utf-8")
-        output_has_raw_token = output_has_raw_token or raw_context_token in xml_text or "&icircumflexle" in xml_text
-        tree = parse_xml(xml_path)
-        for sentence in tree.findall(".//s"):
-            candidate_id = sentence.get("id", "")
-            if "_s2b006_" not in candidate_id:
-                continue
-            text = collapse_whitespace("".join(sentence.itertext()))
-            if corrected_context in text and not output_has_correction:
-                sentence_id = candidate_id
-                output_context = snippet_around(text, corrected_context)
-                output_has_correction = True
-
-    if raw_context and output_has_correction and not output_has_raw_token:
-        return [
-            {
-                "Corpus": corpus,
-                "CanonicalFileId": canonical_file_id,
-                "SourcePath": source_rel.as_posix(),
-                "SentenceId": sentence_id,
-                "RawToken": "&icircumflexle",
-                "RawContext": raw_context,
-                "CorrectedText": corrected_context,
-                "RuleName": "manual_single_context_partial_entity_correction",
-                "RuleScope": "single_context",
-                "Confidence": "high",
-                "ReviewerStatus": "auto_applied_single_context_reviewed",
-                "OutputImpact": "partial-unescape residue removed from final XML; sentence and boundary model unchanged",
-                "Notes": "Exact source context only; same-corpus Canada spoken context uses 'Mille îles bridge' in s2b005.",
-            }
-        ], []
-
-    return [], [
-        {
-            "Corpus": corpus,
-            "CanonicalFileId": canonical_file_id,
-            "SourcePath": source_rel.as_posix(),
-            "SentenceId": sentence_id,
-            "IssueType": "partial_unescape_residue_final_decision",
-            "RawSnippet": raw_context,
-            "OutputSnippet": output_context,
-            "DecisionRequired": "Confirm the intended lexical form for 'Mille i&icircumflexle bridge'.",
-            "Notes": "The pipeline did not apply the single-context correction because source/output evidence was incomplete.",
-        }
-    ]
-
-
-def snippet_around(text: str, needle: str, radius: int = 140) -> str:
-    if not text:
-        return ""
-    index = text.find(needle)
-    if index < 0:
-        return collapse_whitespace(text[: radius * 2])
-    start = max(0, index - radius)
-    end = min(len(text), index + len(needle) + radius)
-    return collapse_whitespace(text[start:end])
-
-
-def release_ready_base(checks: dict[str, object]) -> bool:
-    source_boundary_marker_count = int(
-        checks.get("source_boundary_marker_leak_count", checks.get("source_boundary_marker_residue_count", 0)) or 0
-    )
-    return all(
-        [
-            int(checks.get("xml_output_count", 0) or 0) == 4822,
-            int(checks.get("validation_json_count", 0) or 0) == 21,
-            int(checks.get("validation_pass_count", 0) or 0) == 21,
-            int(checks.get("validation_fail_count", 0) or 0) == 0,
-            int(checks.get("partial_unescape_residue_count", 0) or 0) == 0,
-            source_boundary_marker_count == 0,
-            int(checks.get("speaker_marker_fragment_residue_count", 0) or 0) == 0,
-            int(checks.get("pending_marker_count", 0) or 0) == 0,
-            bool(checks.get("all_stats_have_4500_rows")),
-            bool(checks.get("sentence_counts_original_matches_boundary_policy")),
-            bool(checks.get("scoped_release_ready")),
-            bool(checks.get("protected_directories_unchanged")),
-            int(checks.get("final_human_decision_required_count", 0) or 0) == 0,
-        ]
-    )
-
-
-def normal_apostrophe_tokenization_preserved(xml_paths: list[Path]) -> bool:
-    combined = "\n".join(" ".join(etree.parse(str(path)).getroot().itertext()) for path in xml_paths).lower()
-    required = ["i 'm", "it 's", "we 're", "you 've", "they 'll"]
-    return all(token in combined for token in required)
-
-
-def read_allowed_vocabulary(path: Path) -> dict[str, dict[str, str]]:
-    with path.open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
-    return {
-        row["TagName"]: {
-            "VocabularyClass": row["VocabularyClass"],
-            "ExpectedToRemainInFinalOutput": row["ExpectedToRemainInFinalOutput"],
-        }
-        for row in rows
-    }
-
-
 def protected_manifests(project_root: Path) -> dict[str, str]:
     return {dirname: directory_manifest(project_root / dirname, project_root) for dirname in PROTECTED_DIRS}
 
@@ -841,16 +408,6 @@ def write_csv(path: Path, rows: list[dict[str, str]], fieldnames: list[str]) -> 
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
-
-
-def strip_sourceish_markup(text: str) -> str:
-    text = re.sub(r"<[^<>\n]+>", " ", text)
-    text = re.sub(r"&[A-Za-z0-9#][A-Za-z0-9_.:-]*;?", "X", text)
-    return collapse_whitespace(text)
-
-
-def collapse_whitespace(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
 
 
 if __name__ == "__main__":
