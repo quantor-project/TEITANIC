@@ -24,7 +24,19 @@ LOST_FINAL_BYTE_REPAIRS = (
 
 
 def read_text_with_fallback(path: Path) -> tuple[str, str]:
-    raw = path.read_bytes()
+    """Read a source file and return (text, encoding used). Line endings are normalised to
+    "\n": the ICE files mix "\r\n", "\r" and "\n" (even within one component), and copies
+    of the corpus differ (e.g. after transfer via Windows), so everything after this point
+    only ever sees "\n"."""
+    text, encoding = _decode_with_fallback(path.read_bytes())
+    return normalize_line_endings(text), encoding
+
+
+def normalize_line_endings(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def _decode_with_fallback(raw: bytes) -> tuple[str, str]:
     try:
         return raw.decode("utf-8"), "utf-8"
     except UnicodeDecodeError:

@@ -381,7 +381,7 @@ def write_xml(tree: etree._ElementTree, output_path: Path) -> None:
     # that need namespace-aware tags re-parse with shared.xml_io.parse_xml, which
     # strips this declaration straight back off.
     xml_text = xml_text.replace("<TEI>", f'<TEI xmlns="{TEI_NAMESPACE}">', 1)
-    output_path.write_text(xml_text.rstrip() + "\n", encoding="utf-8")
+    output_path.write_text(xml_text.rstrip() + "\n", encoding="utf-8", newline="\n")
 
 
 def write_sentence_container(

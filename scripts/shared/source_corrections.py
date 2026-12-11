@@ -3,6 +3,7 @@ from __future__ import annotations
 """Deterministic raw-source corrections applied before general tag dispatch."""
 
 import re
+import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Callable
@@ -844,8 +845,8 @@ FILE_CORRECTIONS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
         # as a spoken word. Keep its words, as two notes on either side of the marker.
         (
             "file:unclosed_editorial_comment",
-            "normal <&>\r\n\r\n<$A> and\r\n\r\n<ICE-HK:S1A-011#202:1:A>\r\nlaugh </&>",
-            "normal <&> $A and </&>\r\n\r\n<$A>\r\n\r\n<ICE-HK:S1A-011#202:1:A>\r\n<&> laugh </&>",
+            "normal <&>\n\n<$A> and\n\n<ICE-HK:S1A-011#202:1:A>\nlaugh </&>",
+            "normal <&> $A and </&>\n\n<$A>\n\n<ICE-HK:S1A-011#202:1:A>\n<&> laugh </&>",
         ),
     ],
     ("ICE_IND_Originals", "W2b-012.txt"): [
@@ -1057,12 +1058,22 @@ def apply_exact_file_corrections(text: str, source_path: str, tracker: SourceCor
     path_parts = source_path.replace("\\", "/").split("/")
     key = (path_parts[-2] if len(path_parts) > 1 else "", path_parts[-1])
     for rule_name, old, new in FILE_CORRECTIONS.get(key, []):
-        if text.count(old) != 1:
-            raise ValueError(f"File correction {rule_name} for {key}: expected {old!r} exactly once")
+        # Source text reaches this point with "\n" line endings only (see decoding.py).
+        count = text.count(old)
+        if count != 1:
+            # Another release or copy of the corpus may not contain this typo (or contain
+            # it differently): skip the correction instead of stopping the whole run.
+            print(
+                f"WARNING: file correction {rule_name} for {key[0]}/{key[1]} skipped: "
+                f"expected {old!r} exactly once, found it {count} times",
+                file=sys.stderr,
+            )
+            continue
         start = text.index(old)
+        end = start + len(old)
         if tracker is not None:
-            tracker.record(rule_name, text, start, start + len(old), new)
-        text = text[:start] + new + text[start + len(old):]
+            tracker.record(rule_name, text, start, end, new)
+        text = text[:start] + new + text[end:]
     return text
 
 

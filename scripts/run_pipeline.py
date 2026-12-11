@@ -179,7 +179,8 @@ CORPUS_SPECS = [
 
 
 def main() -> None:
-    csv.field_size_limit(sys.maxsize)
+    # Large enough for any field, and still fits a C long on Windows (sys.maxsize does not).
+    csv.field_size_limit(2**31 - 1)
     parser = argparse.ArgumentParser(description="Convert the original ICE corpus files into TEI XML.")
     parser.add_argument("--targets", nargs="*", help="Optional subset of target corpus-channel names.")
     args = parser.parse_args()
@@ -282,7 +283,7 @@ def main() -> None:
         release_checks.get("blocking_new_or_worsened_issue_count", 0) or 0
     )
     release_checks["release_ready"] = bool(release_ready_base(release_checks))
-    (output_root / "stats" / "release_checks.json").write_text(json.dumps(release_checks, indent=2, ensure_ascii=False), encoding="utf-8")
+    (output_root / "stats" / "release_checks.json").write_text(json.dumps(release_checks, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
 def prepare_output_dirs(output_root: Path) -> None:

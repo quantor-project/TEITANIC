@@ -423,7 +423,7 @@ def element_location(element: etree._Element) -> dict[str, str]:
 
 
 def write_regression_report(path: Path, report: dict[str, object]) -> None:
-    path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
 def plot_count_distributions(
