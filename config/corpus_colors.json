@@ -1,0 +1,31 @@
+{
+  "description": "Shared categorical color scheme for ICE component/region series in V9 stats plots. Reuse this file (do not redefine per-script) so the same region always gets the same color everywhere. `order` is the fixed legend order -- assign colors in this order, never cycle or re-sort by value. `colors` maps each region key (as produced by stats_v6.region_from_corpus_name(), i.e. a CorpusSpec.target_name like 'ice_ireland_spoken' with the 'ice_' prefix and '_spoken'/'_written' suffix stripped) to its hex color.",
+  "order": [
+    "canada",
+    "gb",
+    "hk",
+    "india",
+    "ireland",
+    "jamaica",
+    "ea",
+    "nigeria",
+    "nz",
+    "philippines",
+    "singapore"
+  ],
+  "colors": {
+    "canada": "#2a78d6",
+    "gb": "#eb6834",
+    "hk": "#1baf7a",
+    "india": "#eda100",
+    "ireland": "#e87ba4",
+    "jamaica": "#008300",
+    "ea": "#4a3aa7",
+    "nigeria": "#e34948",
+    "nz": "#7a8c00",
+    "philippines": "#0d8a8a",
+    "singapore": "#9c3f8c"
+  },
+  "fallback_color": "#999999",
+  "notes": "First 8 slots (canada..nigeria; 'ea' = East Africa, Kenya and Tanzania mixed) are the dataviz-skill validated 8-hue categorical palette (references/palette.md); slots 9-11 extend it for the remaining regions. With 11 series in a single all-pairs scatter, full pairwise colorblind-safe separation is not achievable (the validator's own 8-hue reference only clears all-pairs on its first 3 slots) -- mitigated here by a legend that is always shown and a fixed, non-cycled color-to-region mapping reused across every plot."
+}

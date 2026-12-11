@@ -1,0 +1,929 @@
+﻿raw_label,family,surface_action,annotation_action,replacement,confidence,review_status
+<l^>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<*>,anomaly,remove_span,drop,,high,confirmed
+</*>,anomaly,remove_span,drop,,medium,inferred_from_family
+<*/>,anomaly,remove_span,drop,,medium,inferred_from_family
+<*_>,anomaly,remove_span,drop,,medium,inferred_from_family
+&/,entity,remove_label,preserve_raw_for_review,,high,confirmed
+<$?>,speaker_marker,remove_label,drop,,high,confirmed
+<l->,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<&Irish>,foreign,replace_label,standoff:foreign,"<foreign language=""Irish"">",high,confirmed
+</&Irish>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<&/Irish>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<@PR>,metadata,route_module,extract:metadata,,low,pending_team_decision
+<@DR>,metadata,route_module,extract:metadata,,low,pending_team_decision
+<@SR>,metadata,route_module,extract:metadata,,low,pending_team_decision
+<@AS>,metadata,route_module,extract:metadata,,low,pending_team_decision
+< >,anomaly,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+</>,anomaly,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<&French>,foreign,replace_label,standoff:foreign,"<foreign language=""French"">",high,confirmed
+</&French>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<&/French>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<$>,speaker_marker,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<&Latin>,foreign,replace_label,standoff:foreign,"<foreign language=""Latin"">",high,confirmed
+</&Latin>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<space^>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<$Z?>,speaker_marker,remove_label,drop,,high,confirmed
+<./>,repair_normalization,replace_label,standoff:repair_normalization,</incomplete>,high,confirmed
+&dotted-,entity,replace_label,preserve_raw_for_review,&dotted-line;,medium,inferred_from_family
+<&Hebrew>,foreign,replace_label,standoff:foreign,"<foreign language=""Hebrew"">",high,confirmed
+</&Hebrew>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<&/Hebrew>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<$A and $C>,speaker_marker,remove_label,drop,,high,confirmed
+<A>,speaker_marker,remove_label,drop,,high,confirmed
+<&Spanish>,foreign,replace_label,standoff:foreign,"<foreign language=""Spanish"">",high,confirmed
+</&Spanish>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<B>,speaker_marker,remove_label,drop,,high,confirmed
+</b>,anomaly,remove_label,preserve_raw_for_review,,high,confirmed
+<Z>,speaker_marker,remove_label,drop,,high,confirmed
+<$C?>,speaker_marker,remove_label,drop,,high,confirmed
+<$E?>,speaker_marker,remove_label,drop,,high,confirmed
+<2[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</2[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<?/>,uncertain,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<roman = lower.case>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</roman = lower.case>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+&cbrack,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&dash,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<$A&$B>,speaker_marker,remove_label,drop,,high,confirmed
+<Z1>,speaker_marker,remove_label,drop,,high,confirmed
+&approximate-,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&asterisk,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&degree,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&obrack,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<$B&$C>,speaker_marker,remove_label,drop,,high,confirmed
+<$B?>,speaker_marker,remove_label,drop,,high,confirmed
+<1[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</1[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</3[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<Z2>,speaker_marker,remove_label,drop,,high,confirmed
+&equal-,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&equal-or-less-,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<$?male>,speaker_marker,remove_label,drop,,high,confirmed
+<$D?>,speaker_marker,remove_label,drop,,high,confirmed
+"<,.>",pause,replace_label,standoff:pause,"<pause duration=""long"">",high,confirmed
+<2/[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<2/{>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<2{>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<=+>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+</=+>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+<[/1>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[/2>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[ 2>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[/17>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<\}>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<French>,foreign,replace_label,standoff:foreign,"<foreign language=""French"">",medium,inferred_from_family
+<it/>,structural_markup,replace_label,preserve,</it>,high,confirmed
+&hash,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&Icircumflex,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&laughing,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&ldquo,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&lsquo,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&o-,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&o-umlaut,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&one,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&orders.,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&per-,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&plus-,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&someone-speaking-in-the-background,editorial_comment,replace_label,standoff:editorial_comment,"<editorialcomment text=""someone speaking in the background""></editorialcomment>",high,confirmed
+<$#>,speaker_marker,remove_label,drop,,high,confirmed
+<$A&$C>,speaker_marker,remove_label,drop,,high,confirmed
+<$A&B>,speaker_marker,remove_label,drop,,high,confirmed
+"<$A,$B,$C>",speaker_marker,remove_label,drop,,high,confirmed
+<$A?>,speaker_marker,remove_label,drop,,high,confirmed
+<$C laughed>,speaker_marker,remove_label,drop,,high,confirmed
+<$K?>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZA?>,speaker_marker,remove_label,drop,,high,confirmed
+<& to colleague>,editorial_comment,replace_label,standoff:editorial_comment,"<editorialcomment text=""..."">",medium,inferred_from_family
+</& to colleague>,editorial_comment,replace_label,standoff:editorial_comment,</editorialcomment>,medium,inferred_from_family
+<&dollar;>,anomaly,remove_label,preserve_raw_for_review,,high,confirmed
+</&dollar;>,anomaly,remove_label,preserve_raw_for_review,,high,confirmed
+<&German>,foreign,replace_label,standoff:foreign,"<foreign language=""German"">",high,confirmed
+</&German>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<&/German>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<&Greek>,foreign,replace_label,standoff:foreign,"<foreign language=""Greek"">",high,confirmed
+</&Greek>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<&Italian>,foreign,replace_label,standoff:foreign,"<foreign language=""Italian"">",high,confirmed
+</&Italian>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<&music>,editorial_comment,replace_label,standoff:editorial_comment,"<editorialcomment text=""music"">",high,confirmed
+</&music>,editorial_comment,replace_label,standoff:editorial_comment,</editorialcomment>,high,confirmed
+<&Thai>,foreign,replace_label,standoff:foreign,"<foreign language=""Thai"">",high,confirmed
+</&Thai>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<(=>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+"<,,,>",pause,replace_label,standoff:pause,"<pause duration=""long"">",high,confirmed
+"<,2>",pause,replace_label,standoff:pause,"<pause duration=""long"">",high,confirmed
+<-/>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+<-it's >,repair_normalization,replace_label,standoff:repair_normalization,<-> it's,high,confirmed
+</-just >,repair_normalization,replace_label,standoff:repair_normalization,</.-> just,high,confirmed
+</-l>,repair_normalization,remove_label,standoff:repair_normalization,,high,confirmed
+"<.,>",pause,replace_label,standoff:pause,"<pause duration=""long"">",high,confirmed
+<...>,pause,replace_label,standoff:pause,"<pause duration=""long"">",high,confirmed
+<.?>,uncertain,replace_label,standoff:uncertain,</uncertain>,medium,inferred_from_family
+<1{>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<3{>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</4[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<?X>,uncertain,remove_label,standoff:uncertain,,high,confirmed
+<[`>,repair_normalization,replace_label,standoff:repair_normalization,<[1>,medium,inferred_from_family
+< actually/[>,repair_normalization,replace_label,standoff:repair_normalization,actually </[>,medium,inferred_from_family
+<and {>,repair_normalization,replace_label,standoff:repair_normalization,and <{>,medium,inferred_from_family
+<BA>,speaker_marker,remove_label,drop,,high,confirmed
+<Besent>,structural_markup,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<did /->,repair_normalization,replace_label,standoff:repair_normalization,did </->,high,confirmed
+<E>,speaker_marker,remove_label,drop,,high,confirmed
+<five or six/=>,repair_normalization,replace_label,standoff:repair_normalization,five or six </=>,high,confirmed
+<footnote/>,structural_markup,replace_label,preserve,</footnote>,high,confirmed
+</fr>,structural_markup,replace_label,preserve,</fnr>,high,confirmed
+<German>,foreign,replace_label,standoff:foreign,"<foreign language=""German"">",high,confirmed
+</h.>,structural_markup,replace_label,preserve,</h>,high,confirmed
+<ii>,literal_text,replace_label,preserve_plain_text,(ii),high,confirmed
+</indig = Marathi>,indigenous,replace_label,standoff:indigenous,</indig>,high,confirmed
+<indig = Marathit>,indigenous,replace_label,standoff:indigenous,"<indig language=""Marathit"">",high,confirmed
+<is /->,repair_normalization,replace_label,standoff:repair_normalization,is </->,high,confirmed
+<Mhm>,literal_text,strip_angle_brackets_keep_text,preserve_plain_text,Mhm,high,confirmed
+<Mhm/[>,repair_normalization,replace_label,standoff:repair_normalization,Mhm</[>,high,confirmed
+<O/>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<quote/>,structural_markup,replace_label,preserve,</quote>,high,confirmed
+<SA>,speaker_marker,remove_label,drop,,high,confirmed
+<SC>,speaker_marker,remove_label,drop,,high,confirmed
+<SE>,speaker_marker,remove_label,drop,,high,confirmed
+</sp/>,structural_markup,replace_label,preserve,</sp>,high,confirmed
+<Spanish>,foreign,replace_label,standoff:foreign,"<foreign language=""Spanish"">",high,confirmed
+<SZ>,speaker_marker,remove_label,drop,,high,confirmed
+<tf>,structural_markup,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+</tf>,structural_markup,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+<to/=>,repair_normalization,replace_label,standoff:repair_normalization,to </=>,high,confirmed
+</unclear/>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+<unclear?>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+</unclear?>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+<xl>,anomaly,remove_label,preserve_raw_for_review,,high,confirmed
+<Y>,speaker_marker,remove_label,drop,,high,confirmed
+<you /->,repair_normalization,replace_label,standoff:repair_normalization,<ou </->,high,confirmed
+<{ 6>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<unclear-words>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+<unclear-word>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+<unclear-syllable>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+<unclear-syllables>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+<unclear-character>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+<unclear-characters>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+<unclear-sentence>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+</unclear.>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+<laughs>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""laughs"">",high,confirmed
+</laughs>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<drawls>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""drawls"">",high,confirmed
+</drawls>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,high,confirmed
+<space>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<indig=Maori>,indigenous,replace_label,standoff:indigenous,"<indig language=""Maori"">",high,confirmed
+</indig=Maori>,indigenous,replace_label,standoff:indigenous,</indig>,medium,inferred_from_family
+<indig=sanskrit>,indigenous,replace_label,standoff:indigenous,"<indig language=""sanskrit"">",high,confirmed
+</indig=sanskrit>,indigenous,replace_label,standoff:indigenous,</indig>,medium,inferred_from_family
+<indig=Marathi>,indigenous,replace_label,standoff:indigenous,"<indig language=""Marathi"">",high,confirmed
+</indig=Marathi>,indigenous,replace_label,standoff:indigenous,</indig>,medium,inferred_from_family
+<indent>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</indent>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<laugh>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""laugh"">",high,confirmed
+<quietly>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""quietly"">",high,confirmed
+</quietly>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,high,confirmed
+<laughter>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""laughter"">",medium,inferred_from_family
+<softly>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""softly"">",medium,inferred_from_family
+</softly>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<reads>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""reads"">",medium,inferred_from_family
+</reads>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<quickly>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""quickly"">",medium,inferred_from_family
+</quickly>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<quotes>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""quotes"">",medium,inferred_from_family
+</quotes>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<laugh=others>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""laugh=others"">",medium,inferred_from_family
+</laugh=others>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<loudly>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""loudly"">",medium,inferred_from_family
+</loudly>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=silly>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=silly"">",medium,inferred_from_family
+</voice=silly>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=highpitched>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=highpitched"">",medium,inferred_from_family
+</voice=highpitched>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=creaky>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=creaky"">",medium,inferred_from_family
+</voice=creaky>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=breathy>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=breathy"">",medium,inferred_from_family
+</voice=breathy>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=deep>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=deep"">",medium,inferred_from_family
+</voice=deep>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=croaky>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=croaky"">",medium,inferred_from_family
+</voice=croaky>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=nasal>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=nasal"">",medium,inferred_from_family
+</voice=nasal>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=dramatic>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=dramatic"">",medium,inferred_from_family
+</voice=dramatic>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=singsong>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=singsong"">",medium,inferred_from_family
+</voice=singsong>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=robot>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=robot"">",medium,inferred_from_family
+</voice=robot>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=sleazy>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=sleazy"">",medium,inferred_from_family
+</voice=sleazy>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=bored>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=bored"">",medium,inferred_from_family
+</voice=bored>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=pained>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=pained"">",medium,inferred_from_family
+</voice=pained>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=shakey>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=shakey"">",medium,inferred_from_family
+</voice=shakey>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=squeaky>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=squeaky"">",medium,inferred_from_family
+</voice=squeaky>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<voice=threatening>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""voice=threatening"">",medium,inferred_from_family
+</voice=threatening>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<slowly>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""slowly"">",medium,inferred_from_family
+</slowly>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<roman>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</roman>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<whispers>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""whispers"">",medium,inferred_from_family
+</whispers>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<foreign=Latin>,foreign,replace_label,standoff:foreign,"<foreign language=""Latin"">",high,confirmed
+</foreign=Latin>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<foreign=Samoan>,foreign,replace_label,standoff:foreign,"<foreign language=""Samoan"">",medium,inferred_from_family
+</foreign=Samoan>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<foreign=Italian>,foreign,replace_label,standoff:foreign,"<foreign language=""Italian"">",medium,inferred_from_family
+</foreign=Italian>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<foreign=French>,foreign,replace_label,standoff:foreign,"<foreign language=""French"">",medium,inferred_from_family
+</foreign=French>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<foreign=German>,foreign,replace_label,standoff:foreign,"<foreign language=""German"">",medium,inferred_from_family
+</foreign=German>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<foreign=Russian>,foreign,replace_label,standoff:foreign,"<foreign language=""Russian"">",medium,inferred_from_family
+</foreign=Russian>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<foreign=Japanese>,foreign,replace_label,standoff:foreign,"<foreign language=""Japanese"">",medium,inferred_from_family
+</foreign=Japanese>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<foreign=Futunan>,foreign,replace_label,standoff:foreign,"<foreign language=""Futunan"">",medium,inferred_from_family
+</foreign=Futunan>,foreign,replace_label,standoff:foreign,</foreign>,medium,inferred_from_family
+<imitates>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""imitates"">",high,confirmed
+</imitates>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,high,confirmed
+<accent=American>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""American accent"">",high,confirmed
+</accent=American>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,high,confirmed
+<accent=posh>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""accent=posh"">",medium,inferred_from_family
+</accent=posh>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<accent=French>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""accent=French"">",medium,inferred_from_family
+</accent=French>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<accent=Australian>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""accent=Australian"">",medium,inferred_from_family
+</accent=Australian>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<accent=German>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""accent=German"">",medium,inferred_from_family
+</accent=German>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<accent=Cockney>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""accent=Cockney"">",medium,inferred_from_family
+</accent=Cockney>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<accent=Italian>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""accent=Italian"">",medium,inferred_from_family
+</accent=Italian>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<cheering>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""cheering"">",medium,inferred_from_family
+</cheering>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<box>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</box>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<italics>,structural_markup,replace_label,preserve,<it>,high,confirmed
+</italics>,structural_markup,replace_label,preserve,</it>,high,confirmed
+<music>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""music"">",medium,inferred_from_family
+</music>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,high,confirmed
+<sighs>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""sighs"">",medium,inferred_from_family
+</sighs>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<delete>,structural_markup,replace_label,preserve,<del>,high,confirmed
+</delete>,structural_markup,replace_label,preserve,</del>,high,confirmed
+<exhales>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""exhales"">",high,confirmed
+</exhales>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,high,confirmed
+<clapping>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""clapping"">",medium,inferred_from_family
+</clapping>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<music=theme>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""music=theme"">",medium,inferred_from_family
+</music=theme>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<sings>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""sings"">",medium,inferred_from_family
+</sings>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<shouts>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""shouts"">",medium,inferred_from_family
+</shouts>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<yawns>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""yawns"">",medium,inferred_from_family
+</yawns>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<groans>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""groans"">",medium,inferred_from_family
+</groans>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<singing>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""singing"">",medium,inferred_from_family
+</singing>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+</unquote>,structural_markup,replace_label,preserve,</quote>,medium,inferred_from_family
+<writes=board>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""writes=board"">",medium,inferred_from_family
+</writes=board>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<writes=blackboard>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""writes=blackboard"">",medium,inferred_from_family
+</writes=blackboard>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<call-out>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""call-out"">",medium,inferred_from_family
+</call-out>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<unintelligible>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+<italic>,structural_markup,replace_label,preserve,<it>,high,confirmed
+</italic>,structural_markup,replace_label,preserve,</it>,high,confirmed
+<caption>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</caption>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<indigo>,indigenous,replace_label,standoff:indigenous,<indig>,high,confirmed
+</indigo>,indigenous,replace_label,standoff:indigenous,</indig>,high,confirmed
+<recites>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""recites"">",medium,inferred_from_family
+</recites>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<mock=tearful>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""mock=tearful"">",medium,inferred_from_family
+</mock=tearful>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<mock=serious>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""mock=serious"">",medium,inferred_from_family
+</mock=serious>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<mock=angry>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""mock=angry"">",medium,inferred_from_family
+</mock=angry>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<mock=sympathetic>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""mock=sympathetic"">",medium,inferred_from_family
+</mock=sympathetic>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<facetiously>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""facetiously"">",medium,inferred_from_family
+</facetiously>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<inhales>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""inhales"">",medium,inferred_from_family
+</inhales>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<shrieks>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""shrieks"">",medium,inferred_from_family
+</shrieks>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<SIGH>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""SIGH"">",medium,inferred_from_family
+</bold.>,structural_markup,replace_label,preserve,</bold>,high,confirmed
+<enthusiastically>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""enthusiastically"">",medium,inferred_from_family
+</enthusiastically>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<indi>,indigenous,replace_label,standoff:indigenous,<indig>,high,confirmed
+</indi>,indigenous,replace_label,standoff:indigenous,</indig>,high,confirmed
+<logo>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<pleads>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""pleads"">",medium,inferred_from_family
+</pleads>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<sarcastically>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""sarcastically"">",medium,inferred_from_family
+</sarcastically>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+</sent>,structural_markup,remove_label,preserve,</s>,medium,inferred_from_family
+<groan=others>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""groan=others"">",medium,inferred_from_family
+</groan=others>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<indi=Marathi>,indigenous,replace_label,standoff:indigenous,"<indig language=""Marathi"">",high,confirmed
+<sigh=others>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""sigh=others"">",medium,inferred_from_family
+</sigh=others>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<tone=rising>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""tone=rising"">",medium,inferred_from_family
+</tone=rising>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<accent>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""accent"">",medium,inferred_from_family
+</accent>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<banjero>,foreign,replace_label,standoff:foreign,"<foreign language=""Banjero"">",high,confirmed
+</del->,structural_markup,replace_label,preserve,</del>,high,confirmed
+<enigmaticprityjaja_142hotmail.com>,literal_text,strip_angle_brackets_keep_text,preserve_plain_text,enigmaticprityjaja_142hotmail.com,high,confirmed
+<equation>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</equation>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</footnote.>,structural_markup,replace_label,preserve,</footnote>,high,confirmed
+</fpreign>,foreign,replace_label,standoff:foreign,</foreign>,high,confirmed
+<gundu>,anomaly,remove_label,preserve_raw_for_review,,high,confirmed
+<inarticulate-noise>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""inarticulate-noise"">",medium,inferred_from_family
+<indgi>,indigenous,replace_label,standoff:indigenous,<indig>,high,confirmed
+<lit>,structural_markup,replace_label,preserve,<it>,high,confirmed
+<logos>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<mockingly>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""mockingly"">",medium,inferred_from_family
+</mockingly>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<mouthful>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""mouthful"">",medium,inferred_from_family
+</mouthful>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<mumbles>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""mumbles"">",medium,inferred_from_family
+</mumbles>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+</ndig>,indigenous,replace_label,standoff:indigenous,</indig>,high,confirmed
+</old>,structural_markup,replace_label,preserve,</bold>,high,confirmed
+<one-or-two-words-whispered>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""one-or-two-words-whispered"">",medium,inferred_from_family
+<pisttle>,literal_text,strip_angle_brackets_keep_text,preserve_plain_text,pisttle,high,confirmed
+</qote>,structural_markup,replace_label,preserve,</quote>,high,confirmed
+<sb3>,anomaly,remove_label,preserve_raw_for_review,,high,confirmed
+<screw>,literal_text,strip_angle_brackets_keep_text,preserve_plain_text,screw,high,confirmed
+<screwed>,literal_text,strip_angle_brackets_keep_text,preserve_plain_text,screwed,high,confirmed
+<spaces>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<sprinture>,literal_text,strip_angle_brackets_keep_text,preserve_plain_text,sprinture,high,confirmed
+<stutters>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""stutters"">",medium,inferred_from_family
+</stutters>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,medium,inferred_from_family
+<symbol>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</symbol>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</uinclear>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+</umclear>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+</unclar>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+</unlcear>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+<word>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</word>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<p>,structural_markup,keep_label,preserve,,high,confirmed
+</p>,structural_markup,keep_label,preserve,,high,confirmed
+<O>,untranscribed,replace_label,standoff:untranscribed,"<untranscribed text=""..."">",medium,inferred_from_family
+</O>,untranscribed,replace_label,standoff:untranscribed,</untranscribed>,high,confirmed
+<&>,editorial_comment,replace_label,standoff:editorial_comment,"<editorialcomment text=""..."">",high,confirmed
+</&>,editorial_comment,replace_label,standoff:editorial_comment,</editorialcomment>,high,confirmed
+<X>,structural_markup,keep_label,preserve,,high,confirmed
+</X>,structural_markup,keep_label,preserve,,high,confirmed
+<indig>,indigenous,keep_label,standoff:indigenous,,high,confirmed
+</indig>,indigenous,keep_label,standoff:indigenous,,high,confirmed
+<unclear>,uncertain,keep_label,standoff:uncertain,,high,confirmed
+</unclear>,uncertain,keep_label,standoff:uncertain,,high,confirmed
+<quote>,structural_markup,keep_label,preserve,,high,confirmed
+</quote>,structural_markup,keep_label,preserve,,high,confirmed
+<h>,structural_markup,keep_label,preserve,,high,confirmed
+</h>,structural_markup,keep_label,preserve,,high,confirmed
+<bold>,structural_markup,keep_label,preserve,,high,confirmed
+</bold>,structural_markup,keep_label,preserve,,high,confirmed
+<w>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</w>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<l>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+</l>,linebreak_layout_artifact,remove_label,drop,,high,confirmed
+<it>,structural_markup,keep_label,preserve,,high,confirmed
+</it>,structural_markup,keep_label,preserve,,high,confirmed
+<I>,structural_markup,replace_label,standoff:subtext,<subtext>,medium,inferred_from_family
+</I>,structural_markup,replace_label,standoff:subtext,</subtext>,medium,inferred_from_family
+<mention>,structural_markup,keep_label,preserve,,high,confirmed
+</mention>,structural_markup,keep_label,preserve,,high,confirmed
+<unc>,uncertain,replace_label,standoff:uncertain,<unclear>,high,confirmed
+</unc>,uncertain,replace_label,standoff:uncertain,</unclear>,high,confirmed
+<foreign>,foreign,keep_label,standoff:foreign,,high,confirmed
+</foreign>,foreign,keep_label,standoff:foreign,,high,confirmed
+<sp>,structural_markup,keep_label,preserve,,high,confirmed
+</sp>,structural_markup,keep_label,preserve,,high,confirmed
+<del>,structural_markup,keep_label,preserve,,high,confirmed
+</del>,structural_markup,keep_label,preserve,,high,confirmed
+<ul>,structural_markup,keep_label,preserve,,high,confirmed
+</ul>,structural_markup,keep_label,preserve,,high,confirmed
+<fnr>,structural_markup,keep_label,preserve,,high,confirmed
+</fnr>,structural_markup,keep_label,preserve,,high,confirmed
+<sb>,structural_markup,keep_label,preserve,,high,confirmed
+</sb>,structural_markup,keep_label,preserve,,high,confirmed
+<footnote>,structural_markup,keep_label,preserve,,high,confirmed
+</footnote>,structural_markup,keep_label,preserve,,high,confirmed
+<smallcaps>,structural_markup,keep_label,preserve,,high,confirmed
+</smallcaps>,structural_markup,keep_label,preserve,,high,confirmed
+<title>,structural_markup,keep_label,preserve,,high,confirmed
+</title>,structural_markup,keep_label,preserve,,high,confirmed
+<marginalia>,structural_markup,keep_label,preserve,,high,confirmed
+</marginalia>,structural_markup,keep_label,preserve,,high,confirmed
+<centre>,structural_markup,keep_label,preserve,,high,confirmed
+</centre>,structural_markup,keep_label,preserve,,high,confirmed
+<typeface>,structural_markup,keep_label,preserve,,high,confirmed
+</typeface>,structural_markup,keep_label,preserve,,high,confirmed
+"<,>",pause,replace_label,standoff:pause,"<pause duration=""short"">",high,confirmed
+<#>,boundary_marker,remove_label,drop,,high,confirmed
+</#>,boundary_marker,remove_label,drop,,high,confirmed
+<$A>,speaker_marker,remove_label,drop,,high,confirmed
+<$B>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z>,speaker_marker,remove_label,drop,,high,confirmed
+<$C>,speaker_marker,remove_label,drop,,high,confirmed
+<$D>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z1>,speaker_marker,remove_label,drop,,high,confirmed
+<$E>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z2>,speaker_marker,remove_label,drop,,high,confirmed
+<$S>,speaker_marker,remove_label,drop,,high,confirmed
+<$F>,speaker_marker,remove_label,drop,,high,confirmed
+<$G>,speaker_marker,remove_label,drop,,high,confirmed
+<$CH>,speaker_marker,remove_label,drop,,high,confirmed
+<$H>,speaker_marker,remove_label,drop,,high,confirmed
+<$X>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZD>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZB>,speaker_marker,remove_label,drop,,high,confirmed
+<$I>,speaker_marker,remove_label,drop,,high,confirmed
+<$Y>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZA>,speaker_marker,remove_label,drop,,high,confirmed
+<$J>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZE>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZC>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z3>,speaker_marker,remove_label,drop,,high,confirmed
+<$students>,speaker_marker,remove_label,drop,,high,confirmed
+<$P>,speaker_marker,remove_label,drop,,high,confirmed
+<$L>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZL>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZF>,speaker_marker,remove_label,drop,,high,confirmed
+<$N>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZZ>,speaker_marker,remove_label,drop,,high,confirmed
+<$K>,speaker_marker,remove_label,drop,,high,confirmed
+<$S1>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZH>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZG>,speaker_marker,remove_label,drop,,high,confirmed
+<$W>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZK>,speaker_marker,remove_label,drop,,high,confirmed
+<$M>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZM>,speaker_marker,remove_label,drop,,high,confirmed
+<$T>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZI>,speaker_marker,remove_label,drop,,high,confirmed
+<$S2>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZJ>,speaker_marker,remove_label,drop,,high,confirmed
+<$R>,speaker_marker,remove_label,drop,,high,confirmed
+<$O>,speaker_marker,remove_label,drop,,high,confirmed
+<$Q>,speaker_marker,remove_label,drop,,high,confirmed
+<$student>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z4>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZN>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZT>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZQ>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZR>,speaker_marker,remove_label,drop,,high,confirmed
+<$audience>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZP>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZS>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZO>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZU>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z5>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z17>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZW>,speaker_marker,remove_label,drop,,high,confirmed
+<$V>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z13>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z16>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z6>,speaker_marker,remove_label,drop,,high,confirmed
+<$S3>,speaker_marker,remove_label,drop,,high,confirmed
+<$U>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z10>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z11>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z12>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z14>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z15>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z18>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z19>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z20>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z21>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z22>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z7>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z8>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z9>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZV>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZX>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZZZ>,speaker_marker,remove_label,drop,,high,confirmed
+<$AB>,speaker_marker,remove_label,drop,,high,confirmed
+<$B1>,speaker_marker,remove_label,drop,,high,confirmed
+<$several-students>,speaker_marker,remove_label,drop,,high,confirmed
+<$student0>,speaker_marker,remove_label,drop,,high,confirmed
+<$student1>,speaker_marker,remove_label,drop,,high,confirmed
+<$student2>,speaker_marker,remove_label,drop,,high,confirmed
+<$student3>,speaker_marker,remove_label,drop,,high,confirmed
+<$students4>,speaker_marker,remove_label,drop,,high,confirmed
+<$students5>,speaker_marker,remove_label,drop,,high,confirmed
+<$students6>,speaker_marker,remove_label,drop,,high,confirmed
+<$students7>,speaker_marker,remove_label,drop,,high,confirmed
+<$students8>,speaker_marker,remove_label,drop,,high,confirmed
+<$two-or-three-students>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z23>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z24>,speaker_marker,remove_label,drop,,high,confirmed
+<$Z25>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZDC>,speaker_marker,remove_label,drop,,high,confirmed
+<$ZY>,speaker_marker,remove_label,drop,,high,confirmed
+<[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[1>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[1>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[2>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[2>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[3>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[3>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[4>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[4>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[5>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[5>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[6>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[6>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[7>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[7>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[8>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[8>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[9>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[9>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[10>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[10>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[11>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[11>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[12>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[12>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[13>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[13>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[14>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[14>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[15>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[15>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[16>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[16>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[17>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[17>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[18>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[18>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[19>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[19>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[20>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[20>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[21>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[21>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[23>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[23>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[22>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[22>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[24>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[24>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[25>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[25>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[26>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[26>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[27>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[27>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[28>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[28>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[29>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[29>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[30>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[30>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[31>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[31>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[32>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[32>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[33>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[33>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[34>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[34>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[35>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[35>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[36>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[36>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[37>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[37>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[38>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[38>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[39>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[39>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[40>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[40>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[41>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[41>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[42>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[42>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[43>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[43>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[44>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[44>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[45>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[45>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[46>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[46>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[47>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[47>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[48>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[48>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<[49>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</[49>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+"<,,>",pause,replace_label,standoff:pause,"<pause duration=""long"">",high,confirmed
+<{>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{1>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{1>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{2>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{2>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{3>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{3>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{4>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{4>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{5>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{5>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{6>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{6>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{7>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{7>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{8>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{8>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{9>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{9>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{10>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{10>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{11>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{11>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{12>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{12>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{13>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{13>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{14>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{14>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{15>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{15>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{16>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{16>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{17>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{17>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{18>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{18>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{19>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{19>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{20>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{20>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{21>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{21>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{23>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{23>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{22>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{22>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{24>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{24>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{25>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{25>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{26>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{26>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{27>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{27>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{28>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{28>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{29>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{29>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{30>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{30>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{31>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{31>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{32>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{32>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{33>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{33>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{34>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{34>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{35>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{35>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{36>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{36>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{37>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{37>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{38>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{38>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{39>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{39>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{40>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{40>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{41>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{41>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{42>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{42>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{43>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{43>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{44>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{44>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{45>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{45>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{46>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{46>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{47>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{47>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{48>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{48>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<{49>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</{49>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<->,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</->,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<}>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</}>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</}5>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+<.>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+</.>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+<=>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+</=>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+<?>,uncertain,replace_label,standoff:uncertain,"<uncertain transcription=""..."">",high,confirmed
+</?>,uncertain,replace_label,standoff:uncertain,</uncertain>,high,confirmed
+<+>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+</+>,repair_normalization,route_module,standoff:repair_normalization,,low,pending_team_decision
+<@>,pseudonym,replace_label,standoff:pseudonym,<pseudonym>,high,confirmed
+</@>,pseudonym,replace_label,standoff:pseudonym,</pseudonym>,high,confirmed
+<]>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</]>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+</]1>,repair_normalization,route_module,standoff:repair_normalization,,medium,provisional_remove_for_now
+&ldquo;,entity,decode_entity,decode:standard_html_entity,“,high,confirmed
+&rdquo;,entity,decode_entity,decode:standard_html_entity,”,high,confirmed
+&obrack;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&cbrack;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&lsquo;,entity,decode_entity,decode:standard_html_entity,‘,high,confirmed
+&rsquo;,entity,decode_entity,decode:standard_html_entity,’,high,confirmed
+&semi;,entity,decode_entity,decode:standard_html_entity,;,high,confirmed
+&dollar;,entity,decode_entity,decode:standard_html_entity,$,high,confirmed
+&eacute;,entity,decode_entity,decode:standard_html_entity,é,high,confirmed
+&bullet;,entity,decode_entity,decode:standard_html_entity,•,high,confirmed
+&ampersand;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&ntilde;,entity,decode_entity,decode:standard_html_entity,ñ,high,confirmed
+&numl;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&amp;,entity,decode_entity,decode:standard_html_entity,&,high,confirmed
+&peso;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&dash;,entity,decode_entity,decode:standard_html_entity,‐,high,confirmed
+&longdash;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&degree;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&deg;,entity,decode_entity,decode:standard_html_entity,°,high,confirmed
+&percent;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&dotted-line;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&pound-sign;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&mu;,entity,decode_entity,decode:standard_html_entity,μ,high,confirmed
+&egrave;,entity,decode_entity,decode:standard_html_entity,è,high,confirmed
+&lt;,entity,decode_entity,decode:standard_html_entity,<,high,confirmed
+&amacron;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&plus-minus;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&agrave;,entity,decode_entity,decode:standard_html_entity,à,high,confirmed
+&ocircumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&alpha;,entity,decode_entity,decode:standard_html_entity,α,high,confirmed
+&gt;,entity,decode_entity,decode:standard_html_entity,>,high,confirmed
+&pound;,entity,decode_entity,decode:standard_html_entity,£,high,confirmed
+&ccedille;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&ccedilla;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&arrowhead;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&arrow;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&curved-dash;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&equal-or-less-than;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&hash;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&dot;,entity,decode_entity,decode:standard_html_entity,˙,high,confirmed
+&asterisk;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&delta;,entity,decode_entity,decode:standard_html_entity,δ,high,confirmed
+&theta;,entity,decode_entity,decode:standard_html_entity,θ,high,confirmed
+&square;,entity,decode_entity,decode:standard_html_entity,□,high,confirmed
+&diamond;,entity,decode_entity,decode:standard_html_entity,⋄,high,confirmed
+&DELTA;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&star;,entity,decode_entity,decode:standard_html_entity,☆,high,confirmed
+&spade;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&gamma;,entity,decode_entity,decode:standard_html_entity,γ,high,confirmed
+&plus;,entity,decode_entity,decode:standard_html_entity,+,high,confirmed
+&oacute;,entity,decode_entity,decode:standard_html_entity,ó,high,confirmed
+&ouml;,entity,decode_entity,decode:standard_html_entity,ö,high,confirmed
+&aacute;,entity,decode_entity,decode:standard_html_entity,á,high,confirmed
+&ecircumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&black-square;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&swungdash;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&Eacute;,entity,decode_entity,decode:standard_html_entity,É,high,confirmed
+&times;,entity,decode_entity,decode:standard_html_entity,×,high,confirmed
+&acircumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&acirc;,entity,decode_entity,decode:standard_html_entity,â,high,confirmed
+&club;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&heart;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&approximate-sign;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&scol;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&beta;,entity,decode_entity,decode:standard_html_entity,β,high,confirmed
+&umacron;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&auml;,entity,decode_entity,decode:standard_html_entity,ä,high,confirmed
+&ucircumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&emacron;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&uumlaut;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&lteq;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&aumlaut;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&iacute;,entity,decode_entity,decode:standard_html_entity,í,high,confirmed
+&iuml;,entity,decode_entity,decode:standard_html_entity,ï,high,confirmed
+&double-cross;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&less-than;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&omacron;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&icircumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&per-thousand;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&swung-dash;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&eumlaut;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&thorn;,entity,decode_entity,decode:standard_html_entity,þ,high,confirmed
+&approx;,entity,decode_entity,decode:standard_html_entity,≈,high,confirmed
+&uuml;,entity,decode_entity,decode:standard_html_entity,ü,high,confirmed
+&therefore;,entity,decode_entity,decode:standard_html_entity,∴,high,confirmed
+&THETA;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&circle;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&circumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&imacron;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&larger-than;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&right-arrow;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&equals;,entity,decode_entity,decode:standard_html_entity,=,high,confirmed
+&plusmn;,entity,decode_entity,decode:standard_html_entity,±,high,confirmed
+&lambda;,entity,decode_entity,decode:standard_html_entity,λ,high,confirmed
+&greater-than;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&infinity;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&ntidle;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&smileyface;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&Icircumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&Ntilde;,entity,decode_entity,decode:standard_html_entity,Ñ,high,confirmed
+&aeligature;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&oumlaut;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&epsilon;,entity,decode_entity,decode:standard_html_entity,ε,high,confirmed
+&chi;,entity,decode_entity,decode:standard_html_entity,χ,high,confirmed
+&plus-or-minus;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&smaller-than;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&squared;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&gteq;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&copyright;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&iumlaut;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&oslash;,entity,decode_entity,decode:standard_html_entity,ø,high,confirmed
+&pi;,entity,decode_entity,decode:standard_html_entity,π,high,confirmed
+&sigma;,entity,decode_entity,decode:standard_html_entity,σ,high,confirmed
+&prime;,entity,decode_entity,decode:standard_html_entity,′,high,confirmed
+&atsign;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&double-arrow;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&esszett;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&long-dash;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&oeligature;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&right-cbrack;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&rmacron;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&unch;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&very-long-dash;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&yen;,entity,decode_entity,decode:standard_html_entity,¥,high,confirmed
+&Agrave;,entity,decode_entity,decode:standard_html_entity,À,high,confirmed
+&euml;,entity,decode_entity,decode:standard_html_entity,ë,high,confirmed
+&ugrave;,entity,decode_entity,decode:standard_html_entity,ù,high,confirmed
+&gdot;,entity,decode_entity,decode:standard_html_entity,ġ,high,confirmed
+&Delta;,entity,decode_entity,decode:standard_html_entity,Δ,high,confirmed
+&Omega;,entity,decode_entity,decode:standard_html_entity,Ω,high,confirmed
+&dagger;,entity,decode_entity,decode:standard_html_entity,†,high,confirmed
+&caret;,entity,decode_entity,decode:standard_html_entity,⁁,high,confirmed
+&triangle;,entity,decode_entity,decode:standard_html_entity,▵,high,confirmed
+&female;,entity,decode_entity,decode:standard_html_entity,♀,high,confirmed
+&cross;,entity,decode_entity,decode:standard_html_entity,✗,high,confirmed
+&Angstrom;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&EACUTE;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&GAMMA;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&because-symbol;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&bidirectional-arrow;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&crback;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&dgree;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&dolalr;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&down-arrow;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&ggt;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&ldquuo;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&left-cbrack;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&line;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&longS;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&o-umlaut;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&rqduo;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&rsdquo;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&square-root;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&iexcl;,entity,decode_entity,decode:standard_html_entity,¡,high,confirmed
+&cent;,entity,decode_entity,decode:standard_html_entity,¢,high,confirmed
+&centavo;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&AEligature;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&Oacute;,entity,decode_entity,decode:standard_html_entity,Ó,high,confirmed
+&Ocircumflex;,entity,preserve_raw,preserve_raw_for_review,,low,pending_team_decision
+&Ouml;,entity,decode_entity,decode:standard_html_entity,Ö,high,confirmed
+&aring;,entity,decode_entity,decode:standard_html_entity,å,high,confirmed
+&aelig;,entity,decode_entity,decode:standard_html_entity,æ,high,confirmed
+&divide;,entity,decode_entity,decode:standard_html_entity,÷,high,confirmed
+&utilde;,entity,decode_entity,decode:standard_html_entity,ũ,high,confirmed
+&tilde;,entity,decode_entity,decode:standard_html_entity,˜,high,confirmed
+&tau;,entity,decode_entity,decode:standard_html_entity,τ,high,confirmed
+&phi;,entity,decode_entity,decode:standard_html_entity,φ,high,confirmed
+&omega;,entity,decode_entity,decode:standard_html_entity,ω,high,confirmed
+&minus;,entity,decode_entity,decode:standard_html_entity,−,high,confirmed

@@ -10,14 +10,16 @@ For now, it covers eleven ICE components, each with a spoken and a written part:
 Canada, East Africa (Kenya + Tanzania), Great Britain, Hong Kong, India, Ireland,
 Jamaica, New Zealand, Nigeria, Philippines, Singapore.
 
-This file explains how to set up the data and run the pipeline.
+This file explains how to set up the data and run the pipeline. For the output format
+(which tag becomes what, ID rules, counting rules) and the code layout, see
+[`docs/technical_reference.md`](docs/technical_reference.md).
 
 ---
 
 ## 1. What you need
 
 - **Python 3.12** (tested with 3.12.2)
-- The Python packages in [`scripts/requirements.txt`](scripts/requirements.txt): `lxml`,
+- The Python packages in [`requirements.txt`](requirements.txt): `lxml`,
   `matplotlib`, `numpy`
 - The **original ICE files**. They are licensed and are not part of this repository. You
   have to get them from the corpus distributors and place them as described in step 3.
@@ -29,10 +31,10 @@ From the repository folder:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r V9/requirements.txt
+pip install -r requirements.txt
 ```
 
-(With conda: `conda create -n ice_cleaning python=3.12`, then `conda activate ice_cleaning`
+(With conda: `conda create -n teitanic python=3.12`, then `conda activate teitanic`
 and the same `pip install` line.)
 
 ## 3. Put the original data in place
@@ -44,10 +46,16 @@ sources are fixed by the pipeline itself (see section 7), and it checks that the
 files are unchanged after each run.
 
 ```text
-ICE_cleaning/
+TEITANIC/
 ├── README.md                  ← this file
-├── scripts/                        ← the pipeline
-└── DATA/
+├── LICENSE
+├── requirements.txt
+├── scripts/                   ← the pipeline
+├── config/                    ← rule tables
+├── schema/                    ← TEI schema
+├── docs/                      ← technical reference
+├── output/                    ← created by the pipeline (section 5)
+└── DATA/                      ← create this folder yourself
     └── ICE-corpus/
         ├── ICE_CAN_Originals/     Canada       S1A-001.TXT … W2F-020.TXT
         ├── ICE_HK_Originals/      Hong Kong    S1A-001.txt … w2f-014.txt
@@ -86,7 +94,7 @@ Folders not listed here (e.g. ICE Australia, ICE Sri Lanka) are not processed.
 From the repository folder (with the environment activated):
 
 ```bash
-python3 V9/scripts/run_v9.py
+python3 scripts/run_pipeline.py
 ```
 
 This processes all 22 corpus parts and takes several minutes.
@@ -94,7 +102,7 @@ This processes all 22 corpus parts and takes several minutes.
 To run only some parts, name them with `--targets`:
 
 ```bash
-python3 V9/scripts/run_v9.py --targets ice_canada_spoken ice_canada_written
+python3 scripts/run_pipeline.py --targets ice_canada_spoken ice_canada_written
 ```
 
 The available names are `ice_<component>_spoken` and `ice_<component>_written`, with
@@ -104,22 +112,22 @@ The available names are `ice_<component>_spoken` and `ice_<component>_written`, 
 **If you don't have all components**, you must use `--targets` and name only the parts
 whose data is in `DATA/ICE-corpus/`. Without `--targets` the pipeline tries to read every
 component and stops with a `FileNotFoundError` at the first one that is missing, leaving
-`V9/result/` incomplete.
+`output/result/` incomplete.
 
-> **Warning:** each run first **deletes** `V9/result/`, `V9/stats/` and
-> `V9/validation/` and then writes them anew. Copy anything you want to keep out of these
-> folders before running. A `--targets` run also clears them, so afterwards they contain
+> **Warning:** each run first **deletes** `output/result/`, `output/stats/` and
+> `output/validation/` and then writes them anew. Copy anything you want to keep out of
+> these folders before running. A `--targets` run also clears them, so afterwards they contain
 > only the parts you named.
 
 ## 5. What you get
 
 ```text
-V9/
+output/
 ├── result/                         the cleaned corpus
 │   ├── ICE_Canada/
 │   │   ├── Spoken/s1a001_1.xml      one file per text
-│   │   └── Written/w1a001.xml
-│   ├── ICE_GB/ …  ICE_EA/ …  ICE_NIG/ …  (same layout for every component)
+│   │   └── Written/w1a001_1.xml
+│   └── ICE_GB/ …  ICE_EA/ …  ICE_NIG/ …  (same layout for every component)
 ├── stats/                          counts and reports (CSV, JSON, plots)
 └── validation/                     one validation report per corpus part (JSON)
 ```
@@ -143,14 +151,14 @@ and texts with headings have `<div>` and `<head>`:
 
 In spoken texts the sentence ID ends in the speaker (`_a` = speaker A). Pauses, laughter,
 unclear words, pseudonymised names, editorial comments etc. are converted to standard
-TEI elements (overlap markup is removed); [`V9/README.md`](V9/README.md) lists every mapping.
+TEI elements (overlap markup is removed); [`docs/technical_reference.md`](docs/technical_reference.md) lists the mappings.
 
 **Getting plain text.** For the words actually said or written, take the text of the
 `<s>` elements and leave out the content of `<surplus>` (extra-corpus material), `<reg>`
 (compilers' normalisations), `<desc>` (descriptions of left-out material) and
 `<note type="editorial">` (compilers' comments).
 
-**The most useful reports in `V9/stats/`:**
+**The most useful reports in `output/stats/`:**
 
 | File | What it tells you |
 |---|---|
@@ -165,27 +173,27 @@ TEI elements (overlap markup is removed); [`V9/README.md`](V9/README.md) lists e
 
 ## 6. Check the output
 
-`V9/validation/validation_<corpus part>.json` reports, per file, whether the XML is
-well-formed and follows the pipeline's rules (IDs, nesting, allowed elements). A part is
-fine when its report lists no errors.
+`output/validation/validation_<corpus part>.json` (e.g. `validation_ice_canada_spoken.json`)
+checks all files of one corpus part: whether the XML is well-formed and follows the
+pipeline's rules (unique IDs, nesting, allowed elements, no leftover source markup). It
+also gives the totals of texts, paragraphs and sentences. A part is fine when
+`"validation_passed"` is `true` and the `"errors"` list is empty.
 
-To check the files against the TEI schema, use `tei_minimal.rng` in the repository root
+To check the files against the TEI schema, use `schema/tei_minimal.rng`
 with any RelaxNG validator, e.g.:
 
 ```bash
-xmllint --noout --relaxng tei_minimal.rng V9/result/ICE_Canada/Spoken/*.xml
+xmllint --noout --relaxng schema/tei_minimal.rng output/result/ICE_Canada/Spoken/*.xml
 ```
 
 ## 7. If something in the output is wrong
 
 - **A typo in a source file** (a broken tag such as `<130>` or `< w>`) is fixed in the
   pipeline, never in the source file. One-off fixes for a single file go into
-  `FILE_CORRECTIONS` in `V9/scripts/shared/source_corrections.py` (the file name, the exact
+  `FILE_CORRECTIONS` in `scripts/shared/source_corrections.py` (the file name, the exact
   wrong text and its replacement); typos that recur go into the rule lists in the same
-  file. Every applied fix is listed in `stats/source_emendation_log.csv`.
-- **A tag converted the wrong way:** the mappings are in `V9/scripts/rules/family_dispatch.py`
-  and `V9/scripts/families/tei_retarget.py`, the label rules in `V9/config/`.
-- The decisions behind the mappings are recorded in `entscheidung_ice-tags.xlsx` and
-  `ICE-Tags.ods` in the repository root.
+  file. Every applied fix is listed in `output/stats/source_emendation_log.csv`.
+- **A tag converted the wrong way:** the mappings are in `scripts/rules/family_dispatch.py`
+  and `scripts/families/tei_retarget.py`, the label rules in `config/`.
 
 After a change, run the pipeline again (section 4).

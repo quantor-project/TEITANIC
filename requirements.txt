@@ -1,0 +1,5 @@
+# Python 3.12 (tested with 3.12.2). Install with: pip install -r requirements.txt
+# Everything else the pipeline imports is in the standard library.
+lxml>=4.9        # XML building, parsing and RelaxNG validation
+matplotlib>=3.8  # statistics plots (scripts/shared/stats.py, scripts/tag_overlap_analysis.py)
+numpy>=1.26      # imported directly by the same plotting code
