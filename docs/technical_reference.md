@@ -73,6 +73,15 @@ Changed names (`<@> … </@>`) become `<supplied reason="pseudonymization">`; an
 said, as plain text; the normalised form is dropped. `<roman>`, `<tf>` and `<typeface>`
 become `<hi rend="typeface">`.
 
+ICE India, Ireland and Jamaica describe characters the compilers could not type in
+`<*> … </*>`. Where the description names a character, it is replaced by that character
+(`John Thompson <*> ampersand </*> Sons` → `John Thompson & Sons`; `<*> pound sign </*>`
+→ `£`; `<*> agus sign </*>` → `⁊`; also `%`, `°`, `±`, `<`, `>`, Greek letters, accented
+letters). All other `<*>` spans describe layout or decoration (`dotted line`,
+`bullet point`, `four blank lines`, `emblem`) and are dropped with their content. The
+mapping is in `scripts/shared/symbol_descriptions.py`; each replacement is listed in
+`output/source_emendation_log.csv`.
+
 Normative corrections (`<}> … </}>`) become `<choice>`. In the source, `<->` marks words
 that were said or written but that a normalised version leaves out, `<+>` marks words the
 compilers added that were never said or written, and `<=>` marks words that were said and
@@ -206,6 +215,7 @@ schema/                    TEI schema (RelaxNG + ODD source)
 | `file_discovery.py` | The corpus parts, their source folders and file discovery. |
 | `id_policy.py` | Canonical ICE file IDs and XML ID construction. |
 | `source_boundaries.py` | Recognition of source unit boundaries (ICE anchors, `<#>`). |
+| `symbol_descriptions.py` | Replacement of character descriptions in `<*>` spans by the character. |
 | `source_corrections.py` | Corrections of typos in the sources, applied before conversion, and their log. |
 | `xml_build.py` | Paragraph cleaning, token processing and boundary events. |
 | `sentence_writer.py` | Writes the TEI tree and generates the IDs. |

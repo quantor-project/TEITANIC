@@ -10,6 +10,7 @@ from shared.id_policy import make_text_id
 from shared.models import SPEAKER_FAMILY, Action, CleanNode, CorpusBuildResult, ExtractedTextSource, PendingSpan, PreparedParagraph, PreparedText, SentenceBoundary, SourceParagraph
 from shared.source_boundaries import boundary_family, is_source_boundary_token
 from shared.source_corrections import SourceCorrectionTracker, apply_source_corrections
+from shared.symbol_descriptions import replace_symbol_descriptions, restore_symbol_placeholders
 
 
 TOKEN_RE = re.compile(r"(<[^<>\n]+>|&(#[0-9]+|#x[0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9_.:-]*);?)")
@@ -153,6 +154,7 @@ def clean_paragraph(
         apply_action(dispatch_label("<X>", schema), stack, segments, schema)
     text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
     text = apply_source_corrections(text, source_correction_tracker)
+    text = replace_symbol_descriptions(text, source_correction_tracker)
     text = apply_single_context_entity_correction(text, source_correction_tracker)
     text = strip_invalid_xml_chars(text)
     text = remove_speaker_marker_fragments(text, source_correction_tracker)
@@ -384,6 +386,7 @@ def finalize_span(span: PendingSpan, stack: list[PendingSpan], segments: list[st
 def append_item(item: str | CleanNode | SentenceBoundary, stack: list[PendingSpan], segments: list[str | CleanNode | SentenceBoundary]) -> None:
     target = stack[-1].chunks if stack else segments
     if isinstance(item, str):
+        item = restore_symbol_placeholders(item)
         if not item:
             return
         if target and isinstance(target[-1], str):
